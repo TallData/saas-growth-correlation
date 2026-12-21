@@ -1,9 +1,9 @@
 metric,possible,primary_reviewed,phase1_carried_forward,sec_standard_candidate,not_collected,present
-revenue_usd,400,202,0,0,198,202
-gross_profit_usd,400,202,0,0,198,202
-sales_marketing_usd,400,202,0,0,198,202
+revenue_usd,400,400,0,0,0,400
+gross_profit_usd,400,392,0,0,8,392
+sales_marketing_usd,400,400,0,0,0,400
 reported_arr_usd,400,36,0,0,364,36
-nrr_pct,400,79,2,0,319,81
+nrr_pct,400,159,2,0,239,161
 large_account_count,400,104,2,0,294,106
 large_account_growth_yoy_pct,400,96,1,0,303,97
 reported_new_logo_cac_payback_months,400,0,0,0,400,0
@@ -12,6 +12,6 @@ subscription_arr_usd,400,8,0,0,392,8
 digital_media_arr_usd,400,3,0,0,397,3
 next_generation_security_arr_usd,400,8,0,0,392,8
 cloud_arr_usd,400,1,0,0,399,1
-cloud_nrr_pct,400,1,0,0,399,1
+cloud_nrr_pct,400,8,0,0,392,8
 phase1_chart_arr_usd_billions,400,0,24,0,376,24
 phase1_chart_payback_months,400,0,24,0,376,24

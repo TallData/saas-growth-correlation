@@ -24,7 +24,7 @@ observations file for metric-level source, actual period end and definitions.
 | phase1_chart_arr_usd_billions / phase1_chart_payback_months | Original chart estimates; context only |
 | financial_period_end | Common end if available financial facts have the same end; blank if mismatched |
 | financials_complete_same_end | All three financial fields available at same end; not necessarily verified or same scope |
-| gross_margin_pct / sales_marketing_pct | Derived percentage from same-end financial values; candidates require reconciliation |
+| gross_margin_pct / sales_marketing_pct | Derived percentage from same-end inputs (gross profit/revenue or S&M/revenue); candidates require reconciliation |
 | evidence / *_evidence | primary_source_reviewed, phase1_carried_forward, sec_standard_candidate, not_collected |
 | scope / *_scope | Metric definition and population; do not pool before reconciliation |
 | source_url | Issuer disclosure, filing directory, or chart source |
@@ -53,3 +53,26 @@ candidates must be preserved for review rather than silently averaged.
   transcribed, or candidate not resolved. None establishes nondisclosure.
   reviewed_kpi_observations counts selected results from this collection
   plus the previous SentinelOne batch, excluding other inherited data.
+
+
+## Expansion collection and efficiency files
+
+- expansion_financial_pairs.csv: 100 paired primary statements for 25 companies;
+  Asana is retained in seed.py. AppFolio's gross_profit_basis indicates noncomparable
+  cost excluding D&A, so gross-profit cells are blank. Paycom's GAAP gross
+  profit is derived from revenue less reported total cost of revenue.
+- expansion_retention_observations.csv: source-reviewed net retention, with
+  annual, companywide, approximate, averaged and restricted scopes identified.
+  Intapp cloud-only retention remains a separate metric.
+- expansion_source_register.csv: 208 original expansion slots, source basis
+  and retention review status. Unresolved is not equivalent to nondisclosure.
+- retention_scope_audit.csv: one row per company; strict, broad_only or
+  excluded baseline eligibility, with metric, definition, source and reason.
+- efficiency_cases.csv: one row per company; actual baseline/outcome ends,
+  prior/current four-quarter GAAP revenue and S&M, change in LTM revenue and
+  gross profit, three efficiency outcomes, baseline retention and audit scope.
+  Blank gross profit is missing; zero/negative change is retained. Efficiency
+  ratios express USD growth per USD expense (not months or a percentage).
+- efficiency_correlations.csv: test, subset, predictor, outcome, distinct
+  firms, Spearman rho, 95% bootstrap interval, valid resamples, status and
+  exact ticker membership. R independently recomputes the frozen snapshot.

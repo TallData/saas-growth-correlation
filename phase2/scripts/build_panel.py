@@ -46,7 +46,7 @@ def build(out, sec_path=None):
             row["financials_complete_same_end"]="yes" if compatible else "no"
             rev=float(row["revenue_usd"]) if row["revenue_usd"] else 0
             row["gross_margin_pct"]=round(100*float(row["gross_profit_usd"])/rev,6) if compatible and rev>0 else ""
-            row["sales_marketing_pct"]=round(100*float(row["sales_marketing_usd"])/rev,6) if compatible and rev>0 else ""
+            row["sales_marketing_pct"]=round(100*float(row["sales_marketing_usd"])/rev,6) if len(dates)==1 and row["sales_marketing_usd"] and rev>0 else ""
             panel.append(row)
     assert len(panel)==400 and len({(r["ticker"],r["quarter"]) for r in panel})==400
     # No derived ARR payback without verified total ARR and a reconciled financial history.

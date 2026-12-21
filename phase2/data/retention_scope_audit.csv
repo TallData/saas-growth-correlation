@@ -1,0 +1,51 @@
+ticker,baseline_quarter,eligible_group,metric,reviewed_scope,baseline_source_url,reason
+ADBE,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+ALKT,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+APPF,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+ASAN,2025Q3,broad_only,nrr_pct,all customer dollar-based net retention; trailing four-quarter average,https://asana.gcs-web.com/node/11571/html,Trailing four-quarter average of NRR
+BL,2025Q3,strict,nrr_pct,"companywide dollar-based net subscription and support revenue retention, 12 months",https://investors.blackline.com/news-releases/news-release-details/blackline-announces-third-quarter-financial-results-8/,Exact recurring customer cohort retention; issuer-specific definition
+BOX,2025Q3,strict,nrr_pct,"companywide net ARR retention, customers subscribed at least 12 months",https://www.sec.gov/Archives/edgar/data/1372612/000119312525306665/box-20251031.htm,Exact recurring customer cohort retention; issuer-specific definition
+BRZE,2025Q3,strict,nrr_pct,"all-customer ARR dollar-based net retention, trailing 12 months",https://www.sec.gov/Archives/edgar/data/1676238/000167623826000047/a20261031-brazeincxq327ear.htm,Exact recurring customer cohort retention; issuer-specific definition
+CRM,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+CRWD,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+DBX,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+DDOG,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+DOCU,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+DT,2025Q3,strict,nrr_pct,"companywide ARR dollar-based net retention, existing customer cohort 12 months",https://www.sec.gov/Archives/edgar/data/1773383/000177338326000070/dt-20260930.htm,Exact recurring customer cohort retention; issuer-specific definition
+ESTC,2025Q3,broad_only,nrr_pct,"approximate net expansion rate, annualized customer spend",https://ir.elastic.co/News--Events/news/news-details/2025/Elastic-Reports-Second-Quarter-Fiscal-2026-Financial-Results/default.aspx,Approximate reported NRR
+FIG,2025Q3,broad_only,nrr_pct,net dollar retention among paid customers ARR >10k USD,https://investor.figma.com/news-events/news/news-details/2025/Figma-Announces-Third-Quarter-2025-Financial-Results/,Only paid customers with ARR >$10k
+FIVN,2025Q3,broad_only,nrr_pct,subscription and telecom annual dollar-based retention; monthly calculation averaged over 12 months,https://www.sec.gov/Archives/edgar/data/1288847/000128884726000145/fivn-20260930.htm,Average of monthly net retention rates
+FRSH,2025Q3,strict,nrr_pct,"all-customer net dollar retention; reported currency, existing customer ARR",https://s21.q4cdn.com/987526491/files/doc_financials/2025/q3/FRSH-Q3-25-Earnings-Slides.pdf#page=13,Exact recurring customer cohort retention; issuer-specific definition
+GTLB,2025Q3,strict,nrr_pct,"all paid-customer ARR dollar-based net retention, self-managed and SaaS subscriptions",https://d18rn0p25nwr6d.cloudfront.net/CIK-0001653482/bef2931c-6105-4ec0-92d2-3f51a02493a6.pdf#page=35,Exact recurring customer cohort retention; issuer-specific definition
+HUBS,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+INTA,2025Q3,broad_only,cloud_nrr_pct,cloud NRR only; trailing 12 months SaaS contracts,https://s206.q4cdn.com/284424942/files/doc_earnings/2026/q1/earnings-result/Q1-26-Press-Release-11-04-25-FINAL-with-logo.pdf#page=2,Cloud contracts only
+KVYO,2025Q3,strict,nrr_pct,"point-in-time net revenue retention, existing customer ARR",https://www.sec.gov/Archives/edgar/data/1835830/000183583025000109/confidentialfiscalq32025ea.htm,Exact recurring customer cohort retention; issuer-specific definition
+MDB,2025Q3,strict,nrr_pct,"net ARR and annualized MRR expansion, existing customer cohort 12 months",https://www.sec.gov/Archives/edgar/data/1441816/000162828025054768/mdb-20251031.htm,Exact recurring customer cohort retention; issuer-specific definition
+MNDY,2025Q3,strict,nrr_pct,all-customer net dollar retention rate,https://ir.monday.com/news-and-events/news-releases/news-details/2025/monday-com-Announces-Third-Quarter-2025-Results/default.aspx,Exact recurring customer cohort retention; issuer-specific definition
+NCNO,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+NET,2025Q3,strict,nrr_pct,"dollar-based net retention, issuer annualized revenue definition",https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm,Exact recurring customer cohort retention; issuer-specific definition
+NOW,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+OKTA,2025Q3,strict,nrr_pct,"all-customer dollar-based net retention, trailing 12 months",https://s205.q4cdn.com/566291348/files/content_files/_FINAL_-Okta-Q3FY27-Earnings-Presentation.pdf#page=21,Exact recurring customer cohort retention; issuer-specific definition
+PANW,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+PATH,2025Q3,strict,nrr_pct,"all-customer ARR dollar-based net retention, 12 months",https://ir.uipath.com/news/detail/420/uipath-reports-third-quarter-fiscal-2026-financial-results,Exact recurring customer cohort retention; issuer-specific definition
+PAYC,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+PCOR,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+PCTY,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+PD,2025Q3,strict,nrr_pct,"all-customer dollar-based net retention, trailing 12 months",https://www.sec.gov/Archives/edgar/data/1568100/000156810025000106/ex991-pagerdutyq3fy26earni.htm,Exact recurring customer cohort retention; issuer-specific definition
+PLTR,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+QLYS,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+QTWO,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+RBRK,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+RNG,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+S,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+SNOW,2025Q3,broad_only,nrr_pct,"product-revenue net retention, trailing two years comparison",https://www.sec.gov/Archives/edgar/data/1640147/000164014725000207/fy2026q3earnings.htm,Product revenue only; trailing two-year comparison
+SPSC,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+SPT,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+TEAM,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+TENB,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+TTAN,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+VEEV,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+WDAY,2025Q3,excluded,,,,No source-reviewed comparable baseline net retention value available
+WK,2025Q3,strict,nrr_pct,companywide subscription and support net retention; existing customers solutions and pricing,https://www.sec.gov/Archives/edgar/data/1445305/000144530525000141/q32025exhibit991.htm,Exact recurring customer cohort retention; issuer-specific definition
+ZM,2025Q3,broad_only,nrr_pct,enterprise customer trailing 12-month net dollar expansion rate,https://www.sec.gov/Archives/edgar/data/1585521/000158552126000170/zm-20261031ex991.htm,Enterprise customers only
+ZS,2025Q3,strict,nrr_pct,"recurring-revenue dollar-based net retention, trailing 12 months",https://ir.zscaler.com/static-files/adb1a40a-161a-4072-a899-48adebef6120#page=35,Exact recurring customer cohort retention; issuer-specific definition

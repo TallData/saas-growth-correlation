@@ -26,6 +26,7 @@ jobs:
         run: |
           python3 phase2/scripts/seed.py
           python3 phase2/scripts/build_panel.py
+          python3 phase2/scripts/efficiency.py
           python3 -m unittest discover -s phase2/tests -v
           git diff --exit-code -- phase2/data phase2/results
       - name: Install R
@@ -36,6 +37,7 @@ jobs:
         run: |
           Rscript phase2/R/analyze_panel.R phase2
           python3 phase2/tests/check_proxy.py
+          Rscript phase2/R/analyze_efficiency.R phase2
       - name: Attempt live SEC candidate collection
         if: github.event_name == 'workflow_dispatch' && inputs.collect_sec
         env:

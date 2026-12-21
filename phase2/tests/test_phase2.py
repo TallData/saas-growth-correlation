@@ -26,7 +26,9 @@ class TestPanel(unittest.TestCase):
             original=[r for r in rows if r["cohort"]=="phase1"]
             self.assertEqual(len(original),192)
             self.assertTrue(all(r["financials_complete_same_end"]=="yes" for r in original))
-            self.assertEqual(sum(r["financials_complete_same_end"]=="yes" for r in rows),202)
+            self.assertEqual(sum(r["financials_complete_same_end"]=="yes" for r in rows),392)
+            self.assertTrue(all(r["revenue_usd"] and r["sales_marketing_usd"] for r in rows))
+            self.assertTrue(all(not r["gross_profit_usd"] for r in rows if r["ticker"]=="APPF"))
             self.assertEqual(sum(r["phase1_chart_payback_months"]!="" for r in rows),24)
             self.assertEqual(read(Path(tmp)/"results/availability_by_metric.csv"),read(P/"results/availability_by_metric.csv"))
     def test_no_lookahead_or_ytd(self):

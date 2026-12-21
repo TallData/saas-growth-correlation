@@ -91,11 +91,13 @@ def seed():
         add(t,"2026Q3","2026-10-31","reported_arr_usd",arr,"USD","reported companywide ARR",url,"Issuer-reported ARR; release rounding retained")
     # Original cohort quarterly GAAP history. Each pair records the quarter-only
     # current and prior-year comparative columns from one primary statement.
-    for p in read(P/"data/original_cohort_financial_pairs.csv"):
+    out=[r for r in out if not (r["ticker"]=="BRZE" and r["metric"] in ("revenue_usd","gross_profit_usd","sales_marketing_usd"))]
+    for p in read(P/"data/original_cohort_financial_pairs.csv")+read(P/"data/expansion_financial_pairs.csv"):
         factor=int(p["statement_multiplier"])
         for side in ("current","prior"):
-            assert abs(float(p[side+"_revenue"])-float(p[side+"_cost_of_revenue"])-float(p[side+"_gross_profit"])) <= 1.1
+            if p[side+"_gross_profit"]: assert abs(float(p[side+"_revenue"])-float(p[side+"_cost_of_revenue"])-float(p[side+"_gross_profit"])) <= 1.1
             for metric,col in [("revenue_usd","revenue"),("gross_profit_usd","gross_profit"),("sales_marketing_usd","sales_marketing")]:
+                if not p[side+"_"+col]: continue
                 value=round(float(p[side+"_"+col])*factor)
                 note=f"Quarter-only statement; source units x{factor}; {p['source_locator']}; {side}-year column"
                 if side=="prior": note+="; comparative published in later release before cutoff"
@@ -104,7 +106,7 @@ def seed():
                 add(p["ticker"],p[side+"_quarter"],p[side+"_period_end"],metric,value,"USD","consolidated GAAP quarter",p["source_url"],note)
     # Promote reviewed issuer KPI values over the original Phase 1 snapshot
     # where definitions were checked; the original data remains unchanged.
-    new_kpis=read(P/"data/original_cohort_kpi_observations.csv")
+    new_kpis=read(P/"data/original_cohort_kpi_observations.csv")+read(P/"data/expansion_retention_observations.csv")
     key=lambda r:(r["ticker"],r["quarter"],r["metric"])
     keys={key(r) for r in new_kpis}
     out=[r for r in out if key(r) not in keys]
@@ -120,4 +122,16 @@ def seed():
         register.append(dict(ticker="S",quarter=q,period_end=d,financial_source_url=fin["source_url"],financial_source_basis="current quarter primary source",kpi_candidate_url=fin["source_url"],kpi_review_status="selected_metrics_extracted",reviewed_kpi_observations=n,kpi_note="Previous reviewed SentinelOne batch; not an exhaustive disclosure audit."))
     assert len(register)==192 and len({(r["ticker"],r["quarter"]) for r in register})==192
     write(P/"data/original_cohort_source_register.csv",list(register[0]),sorted(register,key=lambda r:(r["ticker"],r["quarter"])))
+    expansion={r["ticker"] for r in read(P/"data/universe.csv") if r["cohort"]!="phase1"}
+    fin_pairs=read(P/"data/expansion_financial_pairs.csv")
+    fin_meta={(r["ticker"],r[side+"_quarter"]):(r,side) for r in fin_pairs for side in ("current","prior")}
+    reg=[]
+    for r in out:
+        if r["ticker"] not in expansion or r["metric"]!="revenue_usd": continue
+        t,q=r["ticker"],r["quarter"]
+        ret=[k for k in out if k["ticker"]==t and k["quarter"]==q and k["metric"] in ("nrr_pct","cloud_nrr_pct") and k["evidence"]=="primary_source_reviewed"]
+        pair,side=fin_meta.get((t,q),(None,"current"))
+        reg.append(dict(ticker=t,quarter=q,period_end=r["period_end"],financial_source_url=r["source_url"],financial_source_basis=side+" quarter statement column",gross_profit_status="not comparable: reported cost excludes D&A" if t=="APPF" else "primary source reviewed",retention_source_url=ret[0]["source_url"] if ret else "",retention_status="exact or approximate reviewed value; consult scope" if ret else "not resolved; no exact reviewed value",review_note="Financial source reviewed; retention targeted, missingness is not proof of nondisclosure."))
+    assert len(reg)==208
+    write(P/"data/expansion_source_register.csv",list(reg[0]),sorted(reg,key=lambda r:(r["ticker"],r["quarter"])))
 if __name__=="__main__": seed()

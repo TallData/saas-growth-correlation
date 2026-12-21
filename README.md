@@ -17,21 +17,28 @@ This reproducible case study accompanies *Is Enterprise Expansion the Real Drive
 
 [![Phase 2 validation](https://github.com/TallData/saas-growth-correlation/actions/workflows/phase2.yml/badge.svg)](https://github.com/TallData/saas-growth-correlation/actions/workflows/phase2.yml)
 
-**Collection initiated (December 20, 2026).** The original 24-company cohort plus 26 cloud-software peers across eight nominal quarters (2024Q4 to 2026Q3) creates 400 candidate company-quarter slots. The first source-linked observations, reproducible panel, SEC collection script, R readiness checks, and explicit coverage reports are now available. The grid is not yet a complete dataset; no Phase 2 correlations have been estimated.
+**Phase 2 results (December 20, 2026).** Fifty companies, eight nominal quarters (2024Q4 to 2026Q3), and 400 source-reviewed revenue and sales-and-marketing observations for each metric. Gross profit is comparable for 392 slots (49 firms). The new exploratory test uses prior-year net retention and subsequent incremental annual GAAP revenue per sales-and-marketing dollar, **not new-logo CAC payback**.
 
-- [Methodology and data availability](phase2/README.md)
+| Phase 2 test | Firms | Spearman rho | 95% bootstrap interval |
+|---|---:|---:|---:|
+| Baseline net retention vs. revenue-growth efficiency | 15 | +0.81 | +0.34 to +0.98 |
+| Gross-profit growth efficiency sensitivity | 15 | +0.84 | +0.46 to +0.99 |
+| Prior-year spend denominator sensitivity | 15 | +0.82 | +0.44 to +0.97 |
+| Broader retention scope sensitivity | 22 | +0.85 | +0.55 to +0.97 |
+
+The association is positive in these selected disclosure samples. It is not proof that expansion causes efficiency or that retention predicts actual CAC payback. Only 15 of 50 firms have an exact, reviewed, qualifying baseline retention measure. See the selection audit and scope caveats.
+
+- [Methodology and data availability](phase2/README.md) | [Analysis plan](phase2/ANALYSIS_PLAN.md)
 - [50-company universe](phase2/data/universe.csv)
-- [400-row panel](phase2/data/panel.csv) and [source-linked observations](phase2/data/observations.csv)
+- [400-row panel](phase2/data/panel.csv) | [source-linked observations](phase2/data/observations.csv)
+- [Expansion source register](phase2/data/expansion_source_register.csv) | [Retention scope audit](phase2/data/retention_scope_audit.csv)
+- [Company-level efficiency cases](phase2/results/efficiency_cases.csv) | [Correlation results](phase2/results/efficiency_correlations.csv)
 - [Coverage by metric](phase2/results/availability_by_metric.csv) | [by company](phase2/results/availability_by_company.csv) | [by quarter](phase2/results/availability_by_quarter.csv)
 
 
 ![Net revenue retention and CAC payback across 10 matched public SaaS companies](sources/visuals/03_NRR_vs_CAC_Payback.png)
 
 *Original article figure. Sample size: 10; exploratory association, not a causal finding.*
-
-## Phase 2: eight-quarter expansion
-
-The [Phase 2 research folder](phase2/README.md) extends the original 24-company cohort to a 50-company candidate universe over eight quarters (400 slots). As of December 20, 2026, consolidated quarterly GAAP financials are source-linked for **all 192 original-cohort slots**. Selected recurring revenue, retention and larger-account disclosures are also available; the metric-level [coverage report](phase2/results/availability_by_metric.csv) and [original-cohort source register](phase2/data/original_cohort_source_register.csv) distinguish reviewed values from missing ones. Reported new-logo CAC payback is still not collected, so the original correlation is not yet independently replicated over time. Phase 1 remains frozen.
 
 ## Start in RStudio
 

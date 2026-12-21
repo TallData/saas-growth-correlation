@@ -1,6 +1,6 @@
 # Phase 2 | SaaS growth efficiency over time
 
-**Research status: original-cohort GAAP financial history complete; issuer KPI collection partial. No completed correlation study.**
+**Research status: all 50 firms have eight-quarter revenue and sales-and-marketing histories; source-reviewed retention remains partial. Exploratory efficiency correlations estimated.**
 Research snapshot cutoff: December 20, 2026 (ET). The aim is to replicate and
 stress-test the Phase 1 findings, not to assume that they generalize.
 
@@ -33,52 +33,49 @@ stress-test the Phase 1 findings, not to assume that they generalize.
 
 ## Coverage as of December 20, 2026
 
-The original 24 firms now have revenue, gross profit and sales and marketing
-expense for all 192 company-quarter slots. Each financial record has a
-document URL and exact fiscal end. The new batch contains 92 paired primary
-statements (66 SEC filings/exhibits and 26 issuer IR releases) from 23 firms.
-Each statement provides two three-month periods: the current quarter and the
-prior-year comparative. The eight existing SentinelOne quarters complete the
-cohort. These are selected consolidated statements, not a verbatim archive
-of all 10-Ks, 10-Qs, 8-Ks and investor decks.
+The frozen snapshot contains 400 source-reviewed quarterly revenue and sales
+and marketing values each, and 392 gross-profit observations. The expansion
+batch comprises 100 paired primary statements (63 SEC filings or exhibits
+and 37 issuer IR documents) for 25 firms plus the eight previously reviewed
+Asana quarters. The original batch contained 92 paired statements (66 SEC,
+26 IR) plus eight SentinelOne quarters. Each paired statement provides the
+current and prior-year three-month columns. AppFolio separately reports
+depreciation and amortization, and its reported cost of revenue excludes
+these amounts; no comparable gross-profit value is asserted.
 
 | Metric | Original 24: primary reviewed / 192 | All 50: primary reviewed / 400 | All 50: inherited |
 |---|---:|---:|---:|
-| Consolidated GAAP revenue | 192 | 202 | 0 |
-| Consolidated GAAP gross profit | 192 | 202 | 0 |
-| Consolidated GAAP sales and marketing | 192 | 202 | 0 |
+| Consolidated GAAP revenue | 192 | 400 | 0 |
+| Consolidated GAAP gross profit | 192 | 392 | 0 |
+| Consolidated GAAP sales and marketing | 192 | 400 | 0 |
 | Companywide reported ARR | 36 | 36 | 0 |
-| NRR, issuer-specific scope | 66 | 79 | 2 |
+| NRR, issuer-specific scope | 66 | 159 | 2 |
+| Cloud-only NRR (Intapp) | 0 | 8 | 0 |
 | Larger-account count, issuer-specific scope | 92 | 104 | 2 |
 | Larger-account YoY count growth | 85 | 96 | 1 |
 | Reported new-logo CAC payback | 0 | 0 | 0 |
 
-There are 997 source-linked metric observations (944 primary-reviewed, 53
-inherited, including chart estimates). 206 rows have at least one core value.
-All 400 grid slots remain. Asana (eight quarters) and Braze (two quarters)
-account for the ten additional complete financial rows in the expansion cohort.
-Do not treat a complete financial row as a complete KPI row.
+1,670 source-linked metric observations: 1,617 primary reviewed and 53 inherited.
+All 400 grid slots contain core metrics; this does not imply complete KPI
+coverage. The expansion retention extract has 93 observations spanning 15
+firms, including cloud-only and approximate metrics and some replacements
+for earlier observations. Asana's earlier eight observations are retained.
 
+- [Original financial pairs](data/original_cohort_financial_pairs.csv) and
+  [expansion financial pairs](data/expansion_financial_pairs.csv) preserve
+  source units, actual reporting ends, both quarterly columns, cost,
+  gross-profit basis, statement locator and URL.
 - [Original-cohort source register](data/original_cohort_source_register.csv)
-  identifies the financial disclosure and a targeted KPI source candidate for
-  each of the 192 slots. 129 have selected reviewed KPI values, 59 have a
-  located candidate but no new KPI value transcribed, and four have no resolved
-  additional KPI candidate. All 192 have a reviewed financial disclosure.
-- [Quarterly statement pairs](data/original_cohort_financial_pairs.csv) retain
-  source units, both reporting ends, revenue, cost of revenue, gross profit,
-  sales and marketing and the statement locator. The check reconciles revenue
-  less cost of revenue to gross profit. Workday's gross profit was computed
-  from its two reported cost-of-revenue categories, rather than transcribed.
-- [Selected new KPI observations](data/original_cohort_kpi_observations.csv)
-  contain 274 source-reviewed entries; previous SentinelOne entries are in
-  the master observations file. A metric's own URL is authoritative, even
-  when different from its register candidate. Review covered targeted
-  issuer-reported figures, not every footnote or metric on every filing.
+  and [expansion source register](data/expansion_source_register.csv) cover
+  all 400 slots. A missing retention value is unresolved, not proof of nondisclosure.
+- [Original KPI observations](data/original_cohort_kpi_observations.csv) and
+  [expansion retention observations](data/expansion_retention_observations.csv)
+  contain selected reviewed figures and exact scope. Source-specific definitions,
+  annual-only reporting and approximate values remain visible. The metric's
+  own URL is authoritative; these are not exhaustive filing archives.
 - [Coverage by metric](results/availability_by_metric.csv),
-  [company](results/availability_by_company.csv) and
-  [quarter](results/availability_by_quarter.csv)
-- [Source-linked long-form observations](data/observations.csv)
-- [400-row panel](data/panel.csv)
+  [company](results/availability_by_company.csv), [quarter](results/availability_by_quarter.csv);
+  [observations](data/observations.csv) and [panel](data/panel.csv).
 
 ### Important scope and availability decisions
 
@@ -146,7 +143,7 @@ Set SEC_USER_AGENT to identify the researcher and provide a valid contact
 before collection. No private data, subscriptions, APIs requiring keys, or
 employer data are needed.
 
-## Hypotheses and intended analysis (preliminary analysis plan)
+## Original CAC-payback hypotheses and readiness (not estimated)
 
 1. Higher like-for-like large-account growth and NRR are associated with
    shorter reported CAC payback (negative expected associations).
@@ -191,7 +188,48 @@ firm/quarter fixed-effect models, with company-clustered uncertainty and
 diagnostics; thresholds are study-design choices, not proof of adequate power.
 Report sensitivity to complete-case selection, IPO coverage, company weights,
 alternative scale controls, lags and outliers. Do not claim causal effects.
-The R readiness script intentionally does not estimate associations yet.
+The R readiness script does not estimate true CAC-payback associations; that remains a separate outcome.
+
+## New Phase 2 efficiency analysis
+
+The [analysis plan](ANALYSIS_PLAN.md) fixes the metric and eligibility criteria before
+calculating correlations. One observation per company, with the prior-year
+retention metric at the actual fiscal end labelled 2025Q3. Financial outcomes
+cover the four quarters ending 2026Q3 compared with the prior four quarters.
+
+`revenue efficiency = (current LTM GAAP revenue - prior LTM GAAP revenue) / current LTM GAAP sales and marketing expense`
+
+Higher is more efficient. Negative and zero revenue growth remain in the
+sample. All 50 firms meet the eight-quarter financial gate; 49 also qualify
+for gross-profit efficiency. This is an incremental revenue-to-spend ratio,
+not true CAC payback, new-logo acquisition, or a measure of customer-level
+profitability. The source-reviewed [retention scope audit](data/retention_scope_audit.csv)
+holds 15 strict, seven broad-only, and 28 excluded firms. Broad includes
+approximate estimates, averaged metrics, restricted customers or products,
+and cloud-only retention; these are not combined in the primary test.
+
+| Test | Firms | Spearman rho | 95% bootstrap interval |
+|---|---:|---:|---:|
+| Strict baseline NRR vs. revenue-growth efficiency | 15 | +0.810 | +0.341 to +0.978 |
+| Strict vs. gross-profit growth efficiency | 15 | +0.844 | +0.464 to +0.989 |
+| Strict vs. efficiency with prior LTM S&M denominator | 15 | +0.823 | +0.437 to +0.967 |
+| Broader baseline retention vs. revenue efficiency | 22 | +0.850 | +0.552 to +0.966 |
+| Baseline revenue scale vs. revenue efficiency, all firms | 50 | +0.202 | -0.096 to +0.466 |
+| Baseline revenue scale vs. revenue efficiency, primary subset | 15 | +0.514 | -0.058 to +0.891 |
+
+[Company-level calculations](results/efficiency_cases.csv) include each
+numerator and denominator and the retention source. [Results](results/efficiency_correlations.csv)
+retain sample ticker membership, rank coefficients and 2,000 replicate
+company-level percentile bootstrap intervals (fixed seed 20261220; shared
+deterministic resampling in R and Python). The primary positive association
+supports further testing of the expansion-efficiency hypothesis, not a causal
+conclusion. The selected sample is small, scope still varies by issuer,
+retention and revenue growth share economic drivers, and scale, price,
+acquisitions, currency and business model may confound the relationship.
+The scale comparison is a diagnostic, not a covariate-adjusted model.
+Do not interpret the different-sized sample correlations as proof of
+the relative importance of retention versus scale. Reported new-logo
+CAC payback remains missing across the entire grid.
 
 ## Reproduce
 
@@ -200,8 +238,10 @@ From the root of the existing RStudio project (Python 3 + base R):
 ```bash
 python3 phase2/scripts/seed.py
 python3 phase2/scripts/build_panel.py
+python3 phase2/scripts/efficiency.py
 python3 -m unittest discover -s phase2/tests -v
 Rscript phase2/R/analyze_panel.R phase2
+Rscript phase2/R/analyze_efficiency.R phase2
 ```
 
 For new SEC candidates (public data; set a descriptive user agent with contact):
@@ -223,12 +263,16 @@ log; access failure is reported, not treated as missing issuer disclosure.
 Live candidates are not automatically committed or presented as verified data.
 Use the existing Phase 1 project and report unchanged.
 
-## Collection queue
+## Remaining research queue
 
-Next: resolve the remaining targeted issuer KPI gaps in the original cohort,
-then collect and reconcile the 26 expansion firms' eight-quarter financial
-and customer histories. Record exact thresholds and scope, audit actual new-logo CAC definitions,
-and classify each missing cell after review. If comparable true payback is
-unavailable, report the gap and limit analysis to the separately labeled proxy
-once its inputs satisfy the gate. Exact coverage counts should be recomputed
-with every reviewed batch.
+Resolve missing and inconsistent retention disclosures, particularly the 28
+firms without a qualifying 2025Q3 baseline. Quarterly retention coverage is
+not universal. Some firms report annual retention only, gross or logo
+retention, threshold or segment-specific data, or no resolved value in the
+targeted review. ARR and same-scope larger-account histories remain partial.
+Next: audit retention scope and acquisition/currency treatments, harmonize
+comparable larger-account thresholds, obtain more baseline companywide
+retention, and test scale-adjusted and sector/model sensitivities when the
+sample justifies them. Keep the CAC-payback gate separate and the Phase 1
+snapshot frozen. The financial history is complete for revenue and S&M,
+not for every possible KPI.
