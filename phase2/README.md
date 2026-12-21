@@ -1,6 +1,6 @@
 # Phase 2 | SaaS growth efficiency over time
 
-**Research status: collection initiated, not a completed correlation study.**
+**Research status: original-cohort GAAP financial history complete; issuer KPI collection partial. No completed correlation study.**
 Research snapshot cutoff: December 20, 2026 (ET). The aim is to replicate and
 stress-test the Phase 1 findings, not to assume that they generalize.
 
@@ -31,40 +31,82 @@ stress-test the Phase 1 findings, not to assume that they generalize.
   partial-quarter histories may leave structural gaps. Do not drop them from
   the denominator or substitute values.
 
-## Current starter coverage (second reviewed batch, December 20, 2026)
+## Coverage as of December 20, 2026
 
-| Metric | Primary reviewed | Phase 1 carried forward | Available / 400 |
+The original 24 firms now have revenue, gross profit and sales and marketing
+expense for all 192 company-quarter slots. Each financial record has a
+document URL and exact fiscal end. The new batch contains 92 paired primary
+statements (66 SEC filings/exhibits and 26 issuer IR releases) from 23 firms.
+Each statement provides two three-month periods: the current quarter and the
+prior-year comparative. The eight existing SentinelOne quarters complete the
+cohort. These are selected consolidated statements, not a verbatim archive
+of all 10-Ks, 10-Qs, 8-Ks and investor decks.
+
+| Metric | Original 24: primary reviewed / 192 | All 50: primary reviewed / 400 | All 50: inherited |
 |---|---:|---:|---:|
-| Consolidated GAAP revenue | 18 | 0 | 18 |
-| Consolidated GAAP gross profit | 18 | 0 | 18 |
-| Consolidated GAAP sales and marketing | 18 | 0 | 18 |
-| Companywide reported ARR | 11 | 0 | 11 |
-| NRR, issuer-specific scope | 13 | 10 | 23 |
-| Larger-account count, issuer-specific scope | 20 | 14 | 34 |
-| Larger-account YoY count growth | 19 | 7 | 26 |
+| Consolidated GAAP revenue | 192 | 202 | 0 |
+| Consolidated GAAP gross profit | 192 | 202 | 0 |
+| Consolidated GAAP sales and marketing | 192 | 202 | 0 |
+| Companywide reported ARR | 36 | 36 | 0 |
+| NRR, issuer-specific scope | 66 | 79 | 2 |
+| Larger-account count, issuer-specific scope | 92 | 104 | 2 |
+| Larger-account YoY count growth | 85 | 96 | 1 |
 | Reported new-logo CAC payback | 0 | 0 | 0 |
 
-Asana has all eight quarter slots populated for the six core financial and
-customer measures that it reports here (not ARR or CAC payback). Braze has
-two quarters of financials and additional company-specific KPIs. GitLab,
-Freshworks and Workiva have initial customer observations; Intapp has
-separate cloud-only metrics. SentinelOne now has all eight quarters of GAAP financials, companywide ARR,
-and large-account counts and growth, with its own ARR definition. UiPath,
-CrowdStrike and PagerDuty have one reported companywide ARR observation each.
-There are 200 source-linked metric observations (121 reviewed, 79 inherited,
-including chart estimates), 42 rows with at least one core value, and 18
-rows with the three same-end financial values.
-A nonempty row does not mean it is complete. All 400 slots are retained.
+There are 997 source-linked metric observations (944 primary-reviewed, 53
+inherited, including chart estimates). 206 rows have at least one core value.
+All 400 grid slots remain. Asana (eight quarters) and Braze (two quarters)
+account for the ten additional complete financial rows in the expansion cohort.
+Do not treat a complete financial row as a complete KPI row.
 
-The 24 Phase 1 chart payback and ARR estimates remain in separate columns;
-they never count as reported ARR or true CAC payback in the new study.
-Phase 1 observations have not all been independently re-reviewed.
-
-- [Coverage by metric](results/availability_by_metric.csv)
-- [Coverage by company](results/availability_by_company.csv)
-- [Coverage by quarter](results/availability_by_quarter.csv)
+- [Original-cohort source register](data/original_cohort_source_register.csv)
+  identifies the financial disclosure and a targeted KPI source candidate for
+  each of the 192 slots. 129 have selected reviewed KPI values, 59 have a
+  located candidate but no new KPI value transcribed, and four have no resolved
+  additional KPI candidate. All 192 have a reviewed financial disclosure.
+- [Quarterly statement pairs](data/original_cohort_financial_pairs.csv) retain
+  source units, both reporting ends, revenue, cost of revenue, gross profit,
+  sales and marketing and the statement locator. The check reconciles revenue
+  less cost of revenue to gross profit. Workday's gross profit was computed
+  from its two reported cost-of-revenue categories, rather than transcribed.
+- [Selected new KPI observations](data/original_cohort_kpi_observations.csv)
+  contain 274 source-reviewed entries; previous SentinelOne entries are in
+  the master observations file. A metric's own URL is authoritative, even
+  when different from its register candidate. Review covered targeted
+  issuer-reported figures, not every footnote or metric on every filing.
+- [Coverage by metric](results/availability_by_metric.csv),
+  [company](results/availability_by_company.csv) and
+  [quarter](results/availability_by_quarter.csv)
 - [Source-linked long-form observations](data/observations.csv)
 - [400-row panel](data/panel.csv)
+
+### Important scope and availability decisions
+
+Financials use consolidated GAAP three-month amounts, not year-to-date
+figures. The historical periods often come from the later comparative columns,
+including Figma's pre-IPO quarters. Thus this is a retrospective comparison
+with information available by the snapshot cutoff, not a point-in-time backtest.
+The SEC bulk endpoint was unavailable, so these statements were reviewed
+individually in public EDGAR exhibits/filings and investor releases.
+
+Companywide ARR histories are available across eight quarters for SentinelOne,
+CrowdStrike, UiPath and PagerDuty. Four Adobe total ARR observations are
+included separately from Digital Media ARR. Palo Alto's Next-Generation
+Security ARR and Rubrik's subscription ARR are stored in distinct optional
+columns, not substituted for companywide ARR. Rubrik scope is deliberately
+conservative. Definitions and source rounding are retained; acquisitions,
+currency, and contract scope can affect comparability. Historical KPIs
+sometimes change with issuer reclassifications (e.g., Snowflake customer figures).
+
+Larger-account metrics are not interchangeable across firms. For example,
+Snowflake counts customers with >USD 1m in trailing product revenue,
+Datadog uses >=USD 100k ARR, Klaviyo uses >USD 50k average ARR, and
+ServiceNow uses >USD 5m ACV. Approximate counts are marked; greater-than
+retention thresholds (such as ServiceTitan >110%) are not entered as exact
+points. Selected growth rates are calculated from reviewed same-scope counts
+and explicitly identified in the notes. Phase 1 chart estimates remain isolated.
+No reviewed reported new-logo CAC payback was entered. A missing KPI is not
+evidence that the issuer never reported it.
 
 ## Acquisition and provenance
 
@@ -136,7 +178,8 @@ and revenue recognition can move it mechanically; NRR shares components
 with net ARR growth. Report those limitations, including denominator
 selection bias. The eight-quarter panel yields at most 200 current/prior
 year paired slots for this proxy, before missingness. The R script calculates eligible case-level proxy
-values only; SentinelOne is the initial longitudinal proxy example. It is
+values only. Four firms with eight-quarter histories can be tested as cases,
+subject to positive ARR change and the documented gates. The proxy is
 not a peer-level result or actual CAC payback.
 
 **Analysis gates:** preregister final metric scopes and exclusions after source
@@ -182,10 +225,9 @@ Use the existing Phase 1 project and report unchanged.
 
 ## Collection queue
 
-Next: review standardized financial candidates against quarterly statements,
-then fill the company-specific KPI disclosures across all eight quarters.
-Record exact thresholds and scope, prioritize the remaining original cohort
-and firms reporting companywide ARR, audit actual new-logo CAC definitions,
+Next: resolve the remaining targeted issuer KPI gaps in the original cohort,
+then collect and reconcile the 26 expansion firms' eight-quarter financial
+and customer histories. Record exact thresholds and scope, audit actual new-logo CAC definitions,
 and classify each missing cell after review. If comparable true payback is
 unavailable, report the gap and limit analysis to the separately labeled proxy
 once its inputs satisfy the gate. Exact coverage counts should be recomputed

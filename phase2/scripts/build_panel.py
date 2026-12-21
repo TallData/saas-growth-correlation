@@ -7,7 +7,7 @@ from seed import P, read, write, FIELDS
 QUARTERS=["2024Q4","2025Q1","2025Q2","2025Q3","2025Q4","2026Q1","2026Q2","2026Q3"]
 ENDS=[date.fromisoformat(x) for x in ["2024-12-31","2025-03-31","2025-06-30","2025-09-30","2025-12-31","2026-03-31","2026-06-30","2026-09-30"]]
 CORE=["revenue_usd","gross_profit_usd","sales_marketing_usd","reported_arr_usd","nrr_pct","large_account_count","large_account_growth_yoy_pct","reported_new_logo_cac_payback_months"]
-OTHER=["large_account_count_500k","cloud_arr_usd","cloud_nrr_pct","phase1_chart_arr_usd_billions","phase1_chart_payback_months"]
+OTHER=["large_account_count_500k","subscription_arr_usd","digital_media_arr_usd","next_generation_security_arr_usd","cloud_arr_usd","cloud_nrr_pct","phase1_chart_arr_usd_billions","phase1_chart_payback_months"]
 METRICS=CORE+OTHER
 
 def assign_quarter(d):

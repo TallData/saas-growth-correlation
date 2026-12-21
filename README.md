@@ -29,6 +29,10 @@ This reproducible case study accompanies *Is Enterprise Expansion the Real Drive
 
 *Original article figure. Sample size: 10; exploratory association, not a causal finding.*
 
+## Phase 2: eight-quarter expansion
+
+The [Phase 2 research folder](phase2/README.md) extends the original 24-company cohort to a 50-company candidate universe over eight quarters (400 slots). As of December 20, 2026, consolidated quarterly GAAP financials are source-linked for **all 192 original-cohort slots**. Selected recurring revenue, retention and larger-account disclosures are also available; the metric-level [coverage report](phase2/results/availability_by_metric.csv) and [original-cohort source register](phase2/data/original_cohort_source_register.csv) distinguish reviewed values from missing ones. Reported new-logo CAC payback is still not collected, so the original correlation is not yet independently replicated over time. Phase 1 remains frozen.
+
 ## Start in RStudio
 
 1. Unzip this project into a folder on your computer.

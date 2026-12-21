@@ -19,6 +19,7 @@ observations file for metric-level source, actual period end and definitions.
 | large_account_growth_yoy_pct | Reported or Phase 1 derived year-over-year growth in same issuer's larger accounts, percent |
 | reported_new_logo_cac_payback_months | Reported genuine new-logo payback, months; definition audit required |
 | large_account_count_500k | Separate larger threshold, not mixed into the 100k bucket |
+| subscription_arr_usd / digital_media_arr_usd / next_generation_security_arr_usd | Segment- or product-specific reported ARR in USD; never a substitute for total ARR |
 | cloud_arr_usd / cloud_nrr_pct | Cloud-only scope; not companywide |
 | phase1_chart_arr_usd_billions / phase1_chart_payback_months | Original chart estimates; context only |
 | financial_period_end | Common end if available financial facts have the same end; blank if mismatched |
@@ -30,7 +31,25 @@ observations file for metric-level source, actual period end and definitions.
 | note | Filing accession, period, unit conversion, rounding or comparability details |
 
 'not_collected' does not mean not disclosed. A blank value is missing, never
-zero. The planned manual review log should distinguish unreviewed,
+zero. The original-cohort source register tracks targeted source collection. A full disclosure audit should distinguish unreviewed,
 reviewed-but-not-reported, incompatible-definition, pre-IPO/delisted,
 and source-access failure. Multiple source versions and contradictory
 candidates must be preserved for review rather than silently averaged.
+
+
+## Original-cohort collection files
+
+- original_cohort_financial_pairs.csv: each row has paired current and
+  prior-year quarter-only statement values in reporting units; multiply by
+  statement_multiplier to obtain USD. gross_profit_basis distinguishes
+  reported gross profit from calculation using reported costs. source_locator
+  identifies the consolidated statement location in the indexed source.
+- original_cohort_kpi_observations.csv: reviewed metric-level supplemental
+  observations, with scope, precise fiscal end, notes and primary source.
+- original_cohort_source_register_candidates.csv: acquired source inputs
+  for 23 firms. original_cohort_source_register.csv: combined audit output
+  for 24 firms, including the previous SentinelOne batch. kpi_review_status
+  records selected values extracted, candidate located but no new value
+  transcribed, or candidate not resolved. None establishes nondisclosure.
+  reviewed_kpi_observations counts selected results from this collection
+  plus the previous SentinelOne batch, excluding other inherited data.

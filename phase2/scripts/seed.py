@@ -89,5 +89,35 @@ def seed():
         ("CRWD",6260000000,"https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial/"),
         ("PD",504000000,"https://www.pagerduty.com/newsroom/pagerduty-announces-third-quarter-fiscal-2027-financial-results/")]:
         add(t,"2026Q3","2026-10-31","reported_arr_usd",arr,"USD","reported companywide ARR",url,"Issuer-reported ARR; release rounding retained")
-    write(P/"data/seed_observations.csv",FIELDS,sorted(out,key=lambda r:(r["ticker"],r["quarter"],r["metric"])))
+    # Original cohort quarterly GAAP history. Each pair records the quarter-only
+    # current and prior-year comparative columns from one primary statement.
+    for p in read(P/"data/original_cohort_financial_pairs.csv"):
+        factor=int(p["statement_multiplier"])
+        for side in ("current","prior"):
+            assert abs(float(p[side+"_revenue"])-float(p[side+"_cost_of_revenue"])-float(p[side+"_gross_profit"])) <= 1.1
+            for metric,col in [("revenue_usd","revenue"),("gross_profit_usd","gross_profit"),("sales_marketing_usd","sales_marketing")]:
+                value=round(float(p[side+"_"+col])*factor)
+                note=f"Quarter-only statement; source units x{factor}; {p['source_locator']}; {side}-year column"
+                if side=="prior": note+="; comparative published in later release before cutoff"
+                if p["gross_profit_basis"]!="reported_GAAP" and metric=="gross_profit_usd":
+                    note+="; gross profit derived from revenue less reported cost of revenue"
+                add(p["ticker"],p[side+"_quarter"],p[side+"_period_end"],metric,value,"USD","consolidated GAAP quarter",p["source_url"],note)
+    # Promote reviewed issuer KPI values over the original Phase 1 snapshot
+    # where definitions were checked; the original data remains unchanged.
+    new_kpis=read(P/"data/original_cohort_kpi_observations.csv")
+    key=lambda r:(r["ticker"],r["quarter"],r["metric"])
+    keys={key(r) for r in new_kpis}
+    out=[r for r in out if key(r) not in keys]
+    out.extend(new_kpis)
+    assert len(out)==len({key(r) for r in out})
+    write(P/"data/seed_observations.csv",FIELDS,sorted(out,key=key))
+    # Build one audit record per original-cohort quarter, including previously
+    # verified SentinelOne history. Do not infer nondisclosure from nulls.
+    register=read(P/"data/original_cohort_source_register_candidates.csv")
+    for q,d,*_ in sentinel:
+        fin=next(r for r in out if r["ticker"]=="S" and r["quarter"]==q and r["metric"]=="revenue_usd")
+        n=sum(r["ticker"]=="S" and r["quarter"]==q and r["metric"] in ("reported_arr_usd","large_account_count","large_account_growth_yoy_pct") for r in out)
+        register.append(dict(ticker="S",quarter=q,period_end=d,financial_source_url=fin["source_url"],financial_source_basis="current quarter primary source",kpi_candidate_url=fin["source_url"],kpi_review_status="selected_metrics_extracted",reviewed_kpi_observations=n,kpi_note="Previous reviewed SentinelOne batch; not an exhaustive disclosure audit."))
+    assert len(register)==192 and len({(r["ticker"],r["quarter"]) for r in register})==192
+    write(P/"data/original_cohort_source_register.csv",list(register[0]),sorted(register,key=lambda r:(r["ticker"],r["quarter"])))
 if __name__=="__main__": seed()

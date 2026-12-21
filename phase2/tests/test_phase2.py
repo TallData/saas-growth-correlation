@@ -22,7 +22,11 @@ class TestPanel(unittest.TestCase):
             self.assertEqual(sum(r["ticker"]=="ASAN" and r["financials_complete_same_end"]=="yes" for r in rows),8)
             self.assertTrue(all(r["reported_new_logo_cac_payback_months"]=="" for r in rows))
             self.assertEqual(sum(r["ticker"]=="S" and r["reported_arr_usd"]!="" and r["financials_complete_same_end"]=="yes" for r in rows),8)
-            self.assertEqual(sum(r["reported_arr_usd"]!="" for r in rows),11)
+            self.assertEqual(sum(r["reported_arr_usd"]!="" for r in rows),36)
+            original=[r for r in rows if r["cohort"]=="phase1"]
+            self.assertEqual(len(original),192)
+            self.assertTrue(all(r["financials_complete_same_end"]=="yes" for r in original))
+            self.assertEqual(sum(r["financials_complete_same_end"]=="yes" for r in rows),202)
             self.assertEqual(sum(r["phase1_chart_payback_months"]!="" for r in rows),24)
             self.assertEqual(read(Path(tmp)/"results/availability_by_metric.csv"),read(P/"results/availability_by_metric.csv"))
     def test_no_lookahead_or_ytd(self):
@@ -40,6 +44,22 @@ class TestPanel(unittest.TestCase):
             self.assertEqual(m.call_count,1)
             self.assertEqual(len(read(Path(tmp)/"sec_collection_log.csv")),50)
             self.assertEqual(len(read(Path(tmp)/"sec_observations.csv")),0)
+    def test_original_source_register(self):
+        register=read(P/"data/original_cohort_source_register.csv")
+        self.assertEqual(len(register),192)
+        self.assertEqual(len({(x["ticker"],x["quarter"]) for x in register}),192)
+        self.assertTrue(all(x["financial_source_url"].startswith("https://") for x in register))
+        self.assertTrue(all(p.assign_quarter(x["period_end"])==x["quarter"] for x in register))
+        pairs=read(P/"data/original_cohort_financial_pairs.csv")
+        self.assertEqual(len(pairs),92)
+        self.assertEqual(len({x["source_url"] for x in pairs}),92)
+        for x in pairs:
+            for side in ("current","prior"):
+                self.assertLessEqual(abs(float(x[side+"_revenue"])-float(x[side+"_cost_of_revenue"])-float(x[side+"_gross_profit"])),1.1)
+        kpis=read(P/"data/original_cohort_kpi_observations.csv")
+        self.assertEqual(len(kpis),274)
+        self.assertTrue(all(x["source_url"].startswith("https://") for x in kpis))
+        self.assertEqual(sum(int(x["reviewed_kpi_observations"]) for x in register),298)
     def test_unique_seed_with_source(self):
         records=read(P/"data/seed_observations.csv")
         self.assertEqual(len(records),len({(x["ticker"],x["quarter"],x["metric"]) for x in records}))

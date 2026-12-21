@@ -1,9 +1,9 @@
 quarter,candidate_rows,rows_with_any_core_metric,financials_complete_same_end,revenue_usd_present,gross_profit_usd_present,sales_marketing_usd_present,reported_arr_usd_present,nrr_pct_present,large_account_count_present,large_account_growth_yoy_pct_present,reported_new_logo_cac_payback_months_present
-2024Q4,50,2,2,2,2,2,1,1,2,2,0
-2025Q1,50,2,2,2,2,2,1,1,2,2,0
-2025Q2,50,2,2,2,2,2,1,1,2,2,0
-2025Q3,50,11,3,3,3,3,1,2,10,2,0
-2025Q4,50,2,2,2,2,2,1,1,2,2,0
-2026Q1,50,2,2,2,2,2,1,1,2,2,0
-2026Q2,50,2,2,2,2,2,1,1,2,2,0
-2026Q3,50,19,3,3,3,3,4,15,12,12,0
+2024Q4,50,25,25,25,25,25,4,10,14,12,0
+2025Q1,50,25,25,25,25,25,4,9,13,12,0
+2025Q2,50,25,25,25,25,25,4,9,11,9,0
+2025Q3,50,27,26,26,26,26,4,10,14,11,0
+2025Q4,50,25,25,25,25,25,5,10,14,13,0
+2026Q1,50,25,25,25,25,25,5,9,13,13,0
+2026Q2,50,25,25,25,25,25,5,9,11,11,0
+2026Q3,50,29,26,26,26,26,5,15,16,16,0
