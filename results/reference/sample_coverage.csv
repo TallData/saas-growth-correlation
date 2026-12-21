@@ -1,0 +1,25 @@
+company,arr_group,in_size_sample,in_large_account_sample,in_nrr_sample,source_for_disclosures,note
+Palantir,ARR >= $2B,True,False,True,https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf#page=27,
+Datadog,ARR >= $2B,True,True,False,https://investors.datadoghq.com/news-releases/news-release-details/datadog-announces-third-quarter-2026-financial-results/,Counts approximate; low-120s NRR excluded rather than imputing
+Veeva,ARR >= $2B,True,False,False,,
+Atlassian,ARR >= $2B,True,False,False,,
+Cloudflare,ARR >= $2B,True,False,True,https://www.sec.gov/Archives/edgar/data/1477333/000147733326000061/cloud-20260930.htm,
+Snowflake,ARR >= $2B,True,False,True,https://s26.q4cdn.com/463892824/files/content_files/CORRECTED-TRANSCRIPT_-Snowflake-Inc-SNOW-US-Q3-2027-Earnings-Call-2-December-2026-5_00-PM-ET.pdf#page=8,Product revenue retention
+Palo Alto Networks,ARR >= $2B,True,False,False,,
+Figma,ARR < $2B,True,True,True,https://www.sec.gov/Archives/edgar/data/1579878/000162828026070272/fig-20260930.htm,NRR is for paid customers above $10K ARR
+CrowdStrike,ARR >= $2B,True,False,False,,
+ServiceTitan,ARR < $2B,True,False,False,,
+Klaviyo,ARR < $2B,True,False,True,https://www.sec.gov/Archives/edgar/data/1835830/000183583026000045/confidentialfiscalq32026ea.htm,
+ServiceNow,ARR >= $2B,True,False,False,,
+Adobe,ARR >= $2B,True,False,False,,
+Rubrik,ARR < $2B,True,True,True,https://d18rn0p25nwr6d.cloudfront.net/CIK-0001943896/1a818730-292c-483f-89d9-58ddbed33812.pdf#page=34,"Average subscription dollar-based NRR, approximately"
+Workday,ARR >= $2B,True,False,False,,
+Procore,ARR < $2B,True,True,False,https://s21.q4cdn.com/306803720/files/content_files/PCOR-Q3_26-Earnings-Deck.pdf#page=5,
+monday.com,ARR < $2B,True,True,True,https://www.sec.gov/Archives/edgar/data/1845338/000117891326005085/exhibit_99-1.htm,
+SentinelOne,ARR < $2B,True,True,False,https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/sentineloneq327exhibit991.htm,Reported rounded growth rate
+HubSpot,ARR >= $2B,True,False,False,,
+Salesforce,ARR >= $2B,True,False,False,,
+UiPath,ARR < $2B,True,True,True,https://www.sec.gov/Archives/edgar/data/1734722/000173472226000058/path-20261031.htm,
+DocuSign,ARR >= $2B,True,False,False,,
+Zoom,ARR >= $2B,True,False,True,https://www.sec.gov/Archives/edgar/data/1585521/000158552126000170/zm-20261031ex991.htm,NRR is for enterprise customers only
+PagerDuty,ARR < $2B,True,True,True,https://www.sec.gov/Archives/edgar/data/1568100/000156810026000050/pd-20261031.htm,Extreme CAC observation; retained in rank correlation

@@ -1,0 +1,66 @@
+analysis,company,predictor,predictor_value,payback_months,predictor_rank,payback_rank
+ARR size: all companies,Palantir,chart_arr_usd_billions,9.3,3.9,19.0,1.0
+ARR size: all companies,Datadog,chart_arr_usd_billions,4.8,13.1,14.0,2.0
+ARR size: all companies,Veeva,chart_arr_usd_billions,3.2,14.4,11.0,3.0
+ARR size: all companies,Atlassian,chart_arr_usd_billions,6.8,16.8,17.0,4.0
+ARR size: all companies,Cloudflare,chart_arr_usd_billions,3.1,19.8,10.0,5.0
+ARR size: all companies,Snowflake,chart_arr_usd_billions,6.9,20.1,18.0,6.0
+ARR size: all companies,Palo Alto Networks,chart_arr_usd_billions,11.4,21.2,21.0,7.0
+ARR size: all companies,Figma,chart_arr_usd_billions,1.6,22.0,6.5,8.0
+ARR size: all companies,CrowdStrike,chart_arr_usd_billions,6.0,22.1,16.0,9.0
+ARR size: all companies,ServiceTitan,chart_arr_usd_billions,1.2,23.4,2.0,10.0
+ARR size: all companies,Klaviyo,chart_arr_usd_billions,1.5,28.0,4.5,11.0
+ARR size: all companies,ServiceNow,chart_arr_usd_billions,16.0,28.4,22.0,12.0
+ARR size: all companies,Adobe,chart_arr_usd_billions,26.3,29.2,23.0,13.0
+ARR size: all companies,Rubrik,chart_arr_usd_billions,1.8,29.8,8.0,14.0
+ARR size: all companies,Workday,chart_arr_usd_billions,10.1,34.7,20.0,15.0
+ARR size: all companies,Procore,chart_arr_usd_billions,1.6,35.0,6.5,16.0
+ARR size: all companies,monday.com,chart_arr_usd_billions,1.5,37.3,4.5,17.0
+ARR size: all companies,SentinelOne,chart_arr_usd_billions,1.3,38.4,3.0,18.0
+ARR size: all companies,HubSpot,chart_arr_usd_billions,3.7,38.6,13.0,19.0
+ARR size: all companies,Salesforce,chart_arr_usd_billions,44.4,40.1,24.0,20.0
+ARR size: all companies,UiPath,chart_arr_usd_billions,1.998,42.3,9.0,21.0
+ARR size: all companies,DocuSign,chart_arr_usd_billions,3.6,57.5,12.0,22.0
+ARR size: all companies,Zoom,chart_arr_usd_billions,5.2,84.9,15.0,23.0
+ARR size: all companies,PagerDuty,chart_arr_usd_billions,0.504,410.0,1.0,24.0
+Large-account growth: matched,Datadog,large_customer_growth_yoy_pct,19.7044,13.1,5.0,1.0
+Large-account growth: matched,Figma,large_customer_growth_yoy_pct,36.0539,22.0,8.0,2.0
+Large-account growth: matched,Rubrik,large_customer_growth_yoy_pct,21.5315,29.8,6.0,3.0
+Large-account growth: matched,Procore,large_customer_growth_yoy_pct,14.0661,35.0,4.0,4.0
+Large-account growth: matched,monday.com,large_customer_growth_yoy_pct,32.6887,37.3,7.0,5.0
+Large-account growth: matched,SentinelOne,large_customer_growth_yoy_pct,12.0,38.4,3.0,6.0
+Large-account growth: matched,UiPath,large_customer_growth_yoy_pct,8.8188,42.3,2.0,7.0
+Large-account growth: matched,PagerDuty,large_customer_growth_yoy_pct,1.8454,410.0,1.0,8.0
+Large-account growth: excluding PagerDuty,Datadog,large_customer_growth_yoy_pct,19.7044,13.1,4.0,1.0
+Large-account growth: excluding PagerDuty,Figma,large_customer_growth_yoy_pct,36.0539,22.0,7.0,2.0
+Large-account growth: excluding PagerDuty,Rubrik,large_customer_growth_yoy_pct,21.5315,29.8,5.0,3.0
+Large-account growth: excluding PagerDuty,Procore,large_customer_growth_yoy_pct,14.0661,35.0,3.0,4.0
+Large-account growth: excluding PagerDuty,monday.com,large_customer_growth_yoy_pct,32.6887,37.3,6.0,5.0
+Large-account growth: excluding PagerDuty,SentinelOne,large_customer_growth_yoy_pct,12.0,38.4,2.0,6.0
+Large-account growth: excluding PagerDuty,UiPath,large_customer_growth_yoy_pct,8.8188,42.3,1.0,7.0
+ARR size: large-account matched,Datadog,chart_arr_usd_billions,4.8,13.1,8.0,1.0
+ARR size: large-account matched,Figma,chart_arr_usd_billions,1.6,22.0,4.5,2.0
+ARR size: large-account matched,Rubrik,chart_arr_usd_billions,1.8,29.8,6.0,3.0
+ARR size: large-account matched,Procore,chart_arr_usd_billions,1.6,35.0,4.5,4.0
+ARR size: large-account matched,monday.com,chart_arr_usd_billions,1.5,37.3,3.0,5.0
+ARR size: large-account matched,SentinelOne,chart_arr_usd_billions,1.3,38.4,2.0,6.0
+ARR size: large-account matched,UiPath,chart_arr_usd_billions,1.998,42.3,7.0,7.0
+ARR size: large-account matched,PagerDuty,chart_arr_usd_billions,0.504,410.0,1.0,8.0
+NRR: matched,Palantir,nrr_pct,165.0,3.9,10.0,1.0
+NRR: matched,Cloudflare,nrr_pct,122.0,19.8,7.0,2.0
+NRR: matched,Snowflake,nrr_pct,129.0,20.1,8.0,3.0
+NRR: matched,Figma,nrr_pct,131.0,22.0,9.0,4.0
+NRR: matched,Klaviyo,nrr_pct,108.0,28.0,4.0,5.0
+NRR: matched,Rubrik,nrr_pct,119.0,29.8,6.0,6.0
+NRR: matched,monday.com,nrr_pct,108.0,37.3,4.0,7.0
+NRR: matched,UiPath,nrr_pct,108.0,42.3,4.0,8.0
+NRR: matched,Zoom,nrr_pct,100.0,84.9,2.0,9.0
+NRR: matched,PagerDuty,nrr_pct,98.0,410.0,1.0,10.0
+NRR: excluding Palantir and PagerDuty,Cloudflare,nrr_pct,122.0,19.8,6.0,1.0
+NRR: excluding Palantir and PagerDuty,Snowflake,nrr_pct,129.0,20.1,7.0,2.0
+NRR: excluding Palantir and PagerDuty,Figma,nrr_pct,131.0,22.0,8.0,3.0
+NRR: excluding Palantir and PagerDuty,Klaviyo,nrr_pct,108.0,28.0,3.0,4.0
+NRR: excluding Palantir and PagerDuty,Rubrik,nrr_pct,119.0,29.8,5.0,5.0
+NRR: excluding Palantir and PagerDuty,monday.com,nrr_pct,108.0,37.3,3.0,6.0
+NRR: excluding Palantir and PagerDuty,UiPath,nrr_pct,108.0,42.3,3.0,7.0
+NRR: excluding Palantir and PagerDuty,Zoom,nrr_pct,100.0,84.9,1.0,8.0

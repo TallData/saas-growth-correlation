@@ -1,0 +1,8 @@
+metric,group,value,unit,origin,method_note
+median_arr_growth,ARR >= $2B,20.9,percent,original article,Reported previously; underlying company growth rates are not present in snapshot
+median_arr_growth,ARR < $2B,20.7,percent,original article,Reported previously; underlying company growth rates are not present in snapshot
+median_arr_growth,both groups,21,approximate percent,Matt Aird chart,Chart states approximately 21 percent in both groups; not computed
+revenue_growth_from_existing,Datadog,70,approximate percent,Datadog Form 10-Q (article),Share of Q3 year-over-year revenue increase
+revenue_growth_from_new,Datadog,30,approximate percent,Datadog Form 10-Q (article),Share of Q3 year-over-year revenue increase
+large_customer_arr_share_prior,monday.com,27,percent,monday.com release (article),Not part of the correlation calculation
+large_customer_arr_share_current,monday.com,31,percent,monday.com release (article),Not part of the correlation calculation

@@ -1,0 +1,9 @@
+PASS: 24 companies, 6 correlations, both medians, 7 count-based growth rates, sample coverage.
+ARR size: all companies                         n=24 rho=-0.2375
+Large-account growth: matched                   n= 8 rho=-0.7619
+Large-account growth: excluding PagerDuty       n= 7 rho=-0.6429
+ARR size: large-account matched                 n= 8 rho=-0.5988
+NRR: matched                                    n=10 rho=-0.9142
+NRR: excluding Palantir and PagerDuty           n= 8 rho=-0.8295
+Leave-one-out range for large_customer_growth_yoy_pct: -0.8929 to -0.6429
+Leave-one-out range for nrr_pct: -0.9323 to -0.8815

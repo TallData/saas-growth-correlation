@@ -1,0 +1,129 @@
+---
+title: "SaaS Growth Efficiency: An Exploratory Correlation Study"
+author: "Kenneth Groom"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    theme: readable
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE,
+                       fig.align = "center", out.width = "95%")
+source("run_project.R")
+```
+
+## Research question
+
+Matt Aird's comparison of 24 public SaaS companies suggested that the larger firms had shorter customer acquisition cost (CAC) payback periods despite broadly similar median annual recurring revenue (ARR) growth. Does growth in large customer relationships or retention offer another way to understand the pattern?
+
+This project reconstructs the analysis underlying the LinkedIn article *Is Enterprise Expansion the Real Driver of SaaS Growth Efficiency?* It is a cross-sectional, exploratory study of calendar Q3 2026, not a causal test.
+
+## Data collection and matching
+
+The original article's CSV is preserved unchanged in `data/raw/article_snapshot.csv`. ARR and payback were manually transcribed from the Matt Aird / Sales Science chart credited in `sources/SOURCE_NOTES.md`, and reported large-account counts and retention metrics were then matched by company name. The scripts reconstruct a chart table and a disclosure table from that preserved snapshot, validate growth calculations where counts exist, then left-join the two.
+
+```{r coverage}
+coverage_summary <- data.frame(
+  measure = c("Chart companies", "Large-account growth disclosed",
+              "Numeric NRR disclosed", "Both disclosed"),
+  n = c(nrow(prepared$joined), nrow(a$large), nrow(a$retention),
+        sum(a$coverage$in_large_account_sample & a$coverage$in_nrr_sample))
+)
+knitr::kable(coverage_summary)
+```
+
+Missing values are not guessed. In particular, Datadog's qualitative low-120s retention disclosure was excluded from the NRR analysis. The complete row-level URLs, reporting dates and notes appear in the dataset and the generated coverage table.
+
+### Example of a calculation
+
+Large-account growth is 100 times (current count / prior-year count - 1).
+
+```{r growth-audit}
+paired <- prepared$disclosures[!is.na(prepared$disclosures$growth_recalculated_pct), ]
+knitr::kable(paired[c("company", "large_customer_prior_count",
+                      "large_customer_current_count", "large_customer_growth_yoy_pct",
+                      "growth_recalculated_pct", "growth_difference_pp")],
+             digits = 4)
+```
+
+Seven companies have both counts in the snapshot. SentinelOne has a reported rounded rate (12%) but no prior count, so its rate is retained as reported.
+
+## Company size and CAC payback
+
+```{r medians}
+knitr::kable(a$medians, digits = 1)
+```
+
+```{r size-figure, echo=FALSE}
+knitr::include_graphics("results/generated/01_median_payback.png")
+```
+
+The exact reconstructed medians are 22.1 and 35 months. The original chart rounded the first to 22. Its approximately 21% median growth in both groups is reported context; company-level ARR growth rates are absent, so the more precise article medians cannot be reproduced here.
+
+## Correlation method
+
+Spearman's rank correlation measures the direction and strength of a monotonic association. It is the ordinary Pearson correlation of average ranks, including when observations are tied. Each comparison uses available matched pairs only.
+
+```{r ranked-example}
+s <- a$large
+rx <- rank(s$large_customer_growth_yoy_pct, ties.method = "average")
+ry <- rank(s$chart_cac_payback_months, ties.method = "average")
+cor(rx, ry)
+cor(s$large_customer_growth_yoy_pct, s$chart_cac_payback_months,
+    method = "spearman")
+```
+
+The log payback scale in the plots makes large differences readable without discarding PagerDuty's 410-month value. The rank correlations use the original payback values, not transformed data.
+
+## Large-account customer growth
+
+```{r large-figure, echo=FALSE}
+knitr::include_graphics("results/generated/02_large_account_growth.png")
+```
+
+The large-account growth proxy is stronger than size alone in the matched eight-company sample. The proxy captures changes in the number of customers above roughly $100,000 ARR. It can include expansion across that threshold, new logos and losses; it is not direct enterprise revenue growth.
+
+## Net revenue retention
+
+```{r nrr-figure, echo=FALSE}
+knitr::include_graphics("results/generated/03_nrr.png")
+```
+
+Higher retention tends to appear alongside shorter reported payback in the ten matched companies. Public-company payback estimates can use net new ARR, incorporating expansion and churn; this shared structure can amplify the link to retention. Different retention definitions across companies also limit comparability.
+
+## Robustness and conclusions
+
+```{r all-results}
+show <- a$correlations[c("analysis", "n", "rho", "exclusions")]
+knitr::kable(show, digits = 3)
+```
+
+```{r robustness}
+loo <- a$leave_one_out
+knitr::kable(do.call(rbind, lapply(unique(loo$predictor), function(p) {
+  z <- loo[loo$predictor == p, ]
+  data.frame(predictor = p, minimum_rho = min(z$rho), maximum_rho = max(z$rho))
+})), digits = 3)
+```
+
+The main negative associations persist when the article's extreme observations are removed. The leave-one-out ranges additionally show how sensitive each estimate is to any single observation. The two matched samples differ and overlap only partly; their coefficients do not establish which predictor matters more overall.
+
+## Government accounts: an illustrative case
+
+```{r government-figure, echo=FALSE}
+knitr::include_graphics("results/generated/04_palantir_segments.png")
+```
+
+Palantir's commercial and government revenue figures from the article are an example, not evidence of a cross-company government/payback correlation. Commercial revenue is not exclusively enterprise revenue. The prior and current revenue values are rounded from the article figure, so the chart uses the originally reported growth rates rather than recalculating growth from rounded values.
+
+## Business implications and next steps
+
+Revenue leaders can separate new-logo ARR and its acquisition cost from expansion ARR and its cost, then track adoption, retention and performance within enterprise and public-sector customer segments.
+
+A stronger research design would follow companies over eight quarters, using consistent definitions, comparable cohort metrics, gross margin, organic ARR growth, and separate new-customer and expansion economics. The present study helps identify a hypothesis; it does not show causation or prove a driver of CAC payback.
+
+See `sources/SOURCE_NOTES.md` and `data/DATA_DICTIONARY.md` for provenance, assumptions, and the original disclosure links.

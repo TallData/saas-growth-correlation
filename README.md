@@ -1,2 +1,75 @@
-# saas-growth-correlation
-Reproducible RStudio analysis of SaaS CAC payback, ARR size, large-account growth, and net revenue retention. A 24-company exploratory portfolio case study.
+# SaaS Growth Efficiency | RStudio research project
+
+**Kenneth Groom** | Customer Success, Analytics & Enterprise Growth  
+Exploratory analysis of public SaaS companies, calendar Q3 2026
+
+## What this project asks
+
+Does faster payback appear to be associated with company size, growth in larger customer relationships, or revenue retained and expanded within existing accounts?
+
+This reproducible case study accompanies *Is Enterprise Expansion the Real Driver of SaaS Growth Efficiency?*, an article inspired by Matt Aird's Sales Science analysis. It demonstrates source matching, data validation, rank correlation, sensitivity analysis and the translation of findings into a business recommendation.
+
+![Net revenue retention and CAC payback across 10 matched public SaaS companies](sources/visuals/03_NRR_vs_CAC_Payback.png)
+
+*Original article figure. Sample size: 10; exploratory association, not a causal finding.*
+
+## Start in RStudio
+
+1. Unzip this project into a folder on your computer.
+2. Double-click **SaaS_Growth_Correlation.Rproj** in RStudio.
+3. In the R console, run:
+
+   ```r
+   source("run_project.R")
+   ```
+
+4. Open `results/generated/` in the Files pane. The script creates eight CSVs, four PNG charts and a session information file. It runs the reproduction tests before exporting.
+
+The analysis scripts use only base R, so no additional package installation is required. Tested calculations are included in `results/reference/` for immediate review. For the optional interactive HTML research report, open `analysis.Rmd` and click **Knit** (requires the usual RStudio R Markdown packages and Pandoc). Or run `rmarkdown::render("analysis.Rmd")` from the project root.
+
+## Results reproduced from the article data
+
+| Comparison | Companies | Spearman rho |
+|---|---:|---:|
+| ARR size vs. CAC payback, entire chart | 24 | -0.24 |
+| Large-account customer growth vs. payback | 8 | -0.76 |
+| Large-account growth excluding PagerDuty | 7 | -0.64 |
+| ARR size within the large-account matched sample | 8 | -0.60 |
+| NRR vs. payback | 10 | -0.91 |
+| NRR excluding Palantir and PagerDuty | 8 | -0.83 |
+
+Median CAC payback was **22.1 months** among 15 companies with at least $2B ARR versus **35 months** among nine below $2B. Aird's chart rounded the first figure to 22 months.
+
+The stronger negative associations suggest that understanding how existing customers grow is worth further examination. These findings do not establish that enterprise expansion or NRR causes faster payback, or that NRR is a better predictor across the whole industry.
+
+## Research workflow
+
+| Step | File | Purpose |
+|---|---|---|
+| Review source | `sources/SOURCE_NOTES.md` | Original chart, disclosure provenance and limitations |
+| Prepare data | `R/01_prepare_data.R` | Validate raw snapshot, reconstruct chart/disclosure tables, recalculate growth, match company keys |
+| Analyze | `R/02_analyze.R` | Size-group medians, sample selection, rank correlations, outlier and leave-one-out checks |
+| Visualize | `R/03_charts.R` | Generate four publication-ready charts using base R |
+| Validate | `tests/test_reproduction.R` | Verify counts, medians, definitions, exclusions and expected results |
+| Reproduce | `run_project.R` | Run all steps and write outputs |
+| Communicate | `analysis.Rmd` | Optional knit-ready research narrative with live results |
+
+The frozen input was previously assembled manually from public disclosures and the original chart. It is preserved unchanged in `data/raw/`. The R code reconstructs views and matches them rather than pretending to have scraped independent raw tables. `data/DATA_DICTIONARY.md` documents all fields.
+
+## What we can and cannot conclude
+
+- Spearman rho measures monotonic association using ranks, not causation.
+- The eight-company large-account and ten-company NRR samples are small, potentially selective and not the same population. Comparing their rho values does not prove one factor is more important.
+- The $100K+ customer-count proxy cannot distinguish enterprise-account expansion from acquisition, losses or customers crossing the threshold.
+- Retention definitions and reporting dates differ. Missing metrics remain missing.
+- Public payback measures may use net new ARR that already reflects expansion and churn. This can mechanically strengthen their relationship with NRR.
+- Reported company size and payback use rounded chart values; company-level ARR growth rates were not preserved, so the article's exact ARR growth medians cannot be recalculated from this dataset.
+- Palantir's government revenue example does not establish a B2G/payback relationship across companies.
+
+A useful next study would use consistent definitions over eight quarters, compare like companies, separate new-logo and expansion economics, and examine organic growth, customer adoption and gross margin.
+
+## Reproduction status
+
+The raw data, group medians, six rank correlations, coverage and growth-rate checks were independently verified in Python; the verification source is included in `tests/independent_check.py`. The execution environment used to package this project did not include R or RStudio, so the supplied R scripts and optional report have not been executed here. When run in RStudio, the R tests check the independently verified benchmarks before generating figures and exports. The original article figures in `sources/visuals/` are preserved reference assets, not newly rendered R output. The original third-party Sales Science chart is credited in the source notes rather than republished.
+
+The original source links are retained as recorded; the underlying filings have not been re-opened as part of this reproducibility exercise. No private employer or customer data is included in the dataset.

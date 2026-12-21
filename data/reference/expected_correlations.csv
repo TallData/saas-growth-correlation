@@ -1,0 +1,7 @@
+analysis,n,expected_rho
+ARR size: all companies,24,-0.23749458532045123
+Large-account growth: matched,8,-0.7619047619047621
+Large-account growth: excluding PagerDuty,7,-0.642857142857143
+ARR size: large-account matched,8,-0.5988131309566295
+NRR: matched,10,-0.9141792475183746
+NRR: excluding Palantir and PagerDuty,8,-0.8295150620062534

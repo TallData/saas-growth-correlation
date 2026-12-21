@@ -1,0 +1,7 @@
+analysis,predictor,n,rho,exclusions
+ARR size: all companies,chart_arr_usd_billions,24,-0.23749458532045123,
+Large-account growth: matched,large_customer_growth_yoy_pct,8,-0.7619047619047619,
+Large-account growth: excluding PagerDuty,large_customer_growth_yoy_pct,7,-0.6428571428571429,PagerDuty
+ARR size: large-account matched,chart_arr_usd_billions,8,-0.5988131309566295,
+NRR: matched,nrr_pct,10,-0.9141792475183748,
+NRR: excluding Palantir and PagerDuty,nrr_pct,8,-0.8295150620062532,Palantir; PagerDuty
