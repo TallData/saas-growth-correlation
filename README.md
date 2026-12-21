@@ -11,6 +11,8 @@ Does faster payback appear to be associated with company size, growth in larger 
 
 This reproducible case study accompanies *Is Enterprise Expansion the Real Driver of SaaS Growth Efficiency?*, an article inspired by Matt Aird's Sales Science analysis. It demonstrates source matching, data validation, rank correlation, sensitivity analysis and the translation of findings into a business recommendation.
 
+**Related LinkedIn post:** [Read the post and join the discussion](https://lnkd.in/p/enp2kj9g).
+
 ![Net revenue retention and CAC payback across 10 matched public SaaS companies](sources/visuals/03_NRR_vs_CAC_Payback.png)
 
 *Original article figure. Sample size: 10; exploratory association, not a causal finding.*
