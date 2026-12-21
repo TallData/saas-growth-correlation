@@ -1,0 +1,74 @@
+name: R reproduction
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out research project
+        uses: actions/checkout@v4
+      - name: Install R and report dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends r-base r-cran-rmarkdown pandoc
+          Rscript --version
+      - name: Verify frozen input and independent benchmarks
+        run: |
+          sha256sum -c results/reference/input_sha256.txt
+          python3 tests/independent_check.py
+      - name: Run R pipeline and regression tests
+        run: Rscript run_project.R
+      - name: Verify generated outputs
+        run: |
+          python3 - <<'PY'
+          import csv
+          import math
+          import struct
+          from pathlib import Path
+          out = Path("results/generated")
+          csvs = ["chart_transcription_view.csv", "disclosures_view.csv", "matched_company_data.csv",
+                  "sample_coverage.csv", "group_medians.csv", "correlations.csv",
+                  "rank_workings.csv", "leave_one_out.csv"]
+          for name in csvs:
+              path = out / name
+              assert path.is_file() and path.stat().st_size > 0, name
+          with (out / "correlations.csv").open() as f:
+              actual = list(csv.DictReader(f))
+          with Path("data/reference/expected_correlations.csv").open() as f:
+              expected = list(csv.DictReader(f))
+          assert len(actual) == len(expected) == 6
+          for a, e in zip(actual, expected):
+              assert a["analysis"] == e["analysis"]
+              assert int(a["n"]) == int(e["n"])
+              assert math.isclose(float(a["rho"]), float(e["expected_rho"]), rel_tol=0, abs_tol=1e-10)
+          pngs = sorted(out.glob("*.png"))
+          assert len(pngs) == 4
+          for path in pngs:
+              data = path.read_bytes()
+              assert data[:8] == b"\x89PNG\r\n\x1a\n", path
+              assert struct.unpack(">II", data[16:24]) == (1800, 1125), path
+              assert len(data) > 1000, path
+          assert (out / "session_info.txt").stat().st_size > 0
+          print("PASS: eight CSVs, all six exact correlation benchmarks, four PNG charts, session information.")
+          PY
+      - name: Render R Markdown report
+        run: |
+          Rscript -e 'rmarkdown::render("analysis.Rmd", quiet = TRUE)'
+          test -s analysis.html
+      - name: Save generated report and results
+        uses: actions/upload-artifact@v4
+        with:
+          name: r-reproduction-results
+          path: |
+            analysis.html
+            results/generated/
+          if-no-files-found: error
