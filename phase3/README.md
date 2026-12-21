@@ -6,6 +6,8 @@ December 20, 2026. Kenneth Groom. Exploratory follow-up using the frozen 50-comp
 
 The strict baseline net retention sample shows a strong raw association with subsequent incremental LTM GAAP revenue per dollar of current LTM sales and marketing (Spearman +0.763). The adjusted relationship is weaker (+0.234 partial rank correlation). With size, model and pre-outcome growth controlled, the estimated effect of a 10-percentage-point increase in NRR is +$0.064 of incremental annual revenue per S&M dollar (HC3 95% CI -$0.031 to +$0.159; p=0.166; 16 firms). This does not establish an independent association. Adjusted estimates across broader, less comparable samples are unstable in sign and all intervals include zero. The value of NRR as a descriptive business signal remains plausible, but actual spending efficiency conditional on realized growth is not established.
 
+**Research thesis:** How effectively a SaaS company grows its existing customer relationships may be an important indicator of its overall growth efficiency. Further research is needed to determine whether this relationship holds independently of other growth drivers.
+
 | Sample | n | Raw rho | Adjusted partial rho | Adjusted coefficient per +10pp NRR | HC3 95% interval |
 |---|---:|---:|---:|---:|---:|
 | Original Phase 2 strict (frozen) | 15 | 0.810 | 0.895 | +0.061 | -0.015, +0.138 |
