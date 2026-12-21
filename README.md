@@ -19,6 +19,8 @@ This reproducible case study accompanies *Is Enterprise Expansion the Real Drive
 
 **December 20, 2026.** The 50-company universe stays fixed. Retention evidence now covers 16 strict aligned companies (22 including earlier comparable disclosures, 28 broad aligned, 33 with both sensitivities). The raw strict rank correlation is +0.76, falling to +0.23 after adjustment for size, business model and prior growth. The fully adjusted NRR slope per +10pp is +0.064 incremental annual revenue dollars per S&M dollar (95% HC3 CI -0.031 to +0.159). Broader adjusted estimates are also uncertain. The association is promising as a descriptive signal, not evidence of independent or causal efficiency, and not a new-logo CAC test.
 
+**Research thesis:** How effectively a SaaS company grows its existing customer relationships may be an important indicator of its overall growth efficiency. Further research is needed to determine whether this relationship holds independently of other growth drivers.
+
 - [Phase 3 results, methodology and limitations](phase3/README.md) | [Analysis plan](phase3/ANALYSIS_PLAN.md)
 - [Model cases and source audit](phase3/data/model_cases.csv) | [Retention additions](phase3/data/retention_additions.csv) | [Prior growth pairs](phase3/data/prior_growth_pairs.csv)
 - [All adjusted models](phase3/results/models.csv) | [R reproduction](phase3/R/analyze_phase3.R)
