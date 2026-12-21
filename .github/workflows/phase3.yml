@@ -1,0 +1,31 @@
+name: Phase 3 adjusted correlation validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'phase3/**'
+      - '.github/workflows/phase3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install base R
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends r-base-core
+      - name: Independently reconstruct cases and validate all models
+        run: Rscript phase3/R/analyze_phase3.R
+      - name: Retain model data and results
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase3-adjusted-correlation
+          path: |
+            phase3/data/
+            phase3/results/
+            phase3/ANALYSIS_PLAN.md
+          if-no-files-found: error
