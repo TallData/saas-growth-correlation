@@ -1,0 +1,51 @@
+ticker,company,cohort,sector,model_flag
+PLTR,Palantir,phase1,data analytics,mixed
+DDOG,Datadog,phase1,observability,mixed
+VEEV,Veeva,phase1,vertical SaaS,subscription
+TEAM,Atlassian,phase1,collaboration,mixed
+NET,Cloudflare,phase1,security and infrastructure,mixed
+SNOW,Snowflake,phase1,data infrastructure,consumption
+PANW,Palo Alto Networks,phase1,security,mixed
+FIG,Figma,phase1,design collaboration,subscription
+CRWD,CrowdStrike,phase1,security,subscription
+TTAN,ServiceTitan,phase1,vertical SaaS,mixed
+KVYO,Klaviyo,phase1,marketing,mixed
+NOW,ServiceNow,phase1,workflow,subscription
+ADBE,Adobe,phase1,creative and marketing,subscription
+RBRK,Rubrik,phase1,security,subscription
+WDAY,Workday,phase1,HR and finance,subscription
+PCOR,Procore,phase1,vertical SaaS,subscription
+MNDY,monday.com,phase1,workflow,subscription
+S,SentinelOne,phase1,security,subscription
+HUBS,HubSpot,phase1,CRM and marketing,subscription
+CRM,Salesforce,phase1,CRM and marketing,subscription
+PATH,UiPath,phase1,automation,subscription
+DOCU,DocuSign,phase1,agreement management,subscription
+ZM,Zoom,phase1,communications,subscription
+PD,PagerDuty,phase1,operations,subscription
+ASAN,Asana,expansion,workflow,subscription
+BRZE,Braze,expansion,marketing,mixed
+GTLB,GitLab,expansion,developer tools,subscription
+OKTA,Okta,expansion,identity security,subscription
+ZS,Zscaler,expansion,security,subscription
+DT,Dynatrace,expansion,observability,mixed
+ESTC,Elastic,expansion,search and security,mixed
+MDB,MongoDB,expansion,data infrastructure,consumption
+BOX,Box,expansion,content management,subscription
+DBX,Dropbox,expansion,content management,subscription
+FRSH,Freshworks,expansion,CRM and IT service,subscription
+RNG,RingCentral,expansion,communications,subscription
+FIVN,Five9,expansion,contact center,mixed
+BL,BlackLine,expansion,finance,subscription
+PCTY,Paylocity,expansion,HR and payroll,mixed
+PAYC,Paycom,expansion,HR and payroll,mixed
+WK,Workiva,expansion,finance and reporting,subscription
+APPF,AppFolio,expansion,vertical SaaS,mixed
+SPSC,SPS Commerce,expansion,supply chain,subscription
+QLYS,Qualys,expansion,security,subscription
+TENB,Tenable,expansion,security,subscription
+NCNO,nCino,expansion,vertical SaaS,subscription
+INTA,Intapp,expansion,vertical SaaS,mixed
+QTWO,Q2 Holdings,expansion,vertical SaaS,mixed
+ALKT,Alkami,expansion,vertical SaaS,mixed
+SPT,Sprout Social,expansion,marketing,subscription

@@ -13,6 +13,18 @@ This reproducible case study accompanies *Is Enterprise Expansion the Real Drive
 
 **Related LinkedIn post:** [Read the post and join the discussion](https://lnkd.in/p/enp2kj9g).
 
+## Phase 2: 50-company longitudinal study
+
+[![Phase 2 validation](https://github.com/TallData/saas-growth-correlation/actions/workflows/phase2.yml/badge.svg)](https://github.com/TallData/saas-growth-correlation/actions/workflows/phase2.yml)
+
+**Collection initiated (December 20, 2026).** The original 24-company cohort plus 26 cloud-software peers across eight nominal quarters (2024Q4 to 2026Q3) creates 400 candidate company-quarter slots. The first source-linked observations, reproducible panel, SEC collection script, R readiness checks, and explicit coverage reports are now available. The grid is not yet a complete dataset; no Phase 2 correlations have been estimated.
+
+- [Methodology and data availability](phase2/README.md)
+- [50-company universe](phase2/data/universe.csv)
+- [400-row panel](phase2/data/panel.csv) and [source-linked observations](phase2/data/observations.csv)
+- [Coverage by metric](phase2/results/availability_by_metric.csv) | [by company](phase2/results/availability_by_company.csv) | [by quarter](phase2/results/availability_by_quarter.csv)
+
+
 ![Net revenue retention and CAC payback across 10 matched public SaaS companies](sources/visuals/03_NRR_vs_CAC_Payback.png)
 
 *Original article figure. Sample size: 10; exploratory association, not a causal finding.*

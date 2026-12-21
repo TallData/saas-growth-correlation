@@ -1,0 +1,14 @@
+metric,possible,primary_reviewed,phase1_carried_forward,sec_standard_candidate,not_collected,present
+revenue_usd,400,10,0,0,390,10
+gross_profit_usd,400,10,0,0,390,10
+sales_marketing_usd,400,10,0,0,390,10
+reported_arr_usd,400,0,0,0,400,0
+nrr_pct,400,13,10,0,377,23
+large_account_count,400,12,15,0,373,27
+large_account_growth_yoy_pct,400,11,8,0,381,19
+reported_new_logo_cac_payback_months,400,0,0,0,400,0
+large_account_count_500k,400,2,0,0,398,2
+cloud_arr_usd,400,1,0,0,399,1
+cloud_nrr_pct,400,1,0,0,399,1
+phase1_chart_arr_usd_billions,400,0,24,0,376,24
+phase1_chart_payback_months,400,0,24,0,376,24

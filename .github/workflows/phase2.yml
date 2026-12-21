@@ -1,0 +1,54 @@
+name: Phase 2 panel validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'phase2/**'
+      - '.github/workflows/phase2.yml'
+  workflow_dispatch:
+    inputs:
+      collect_sec:
+        description: 'Attempt SEC public companyfacts collection'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce source-linked starter and run Python tests
+        run: |
+          python3 phase2/scripts/seed.py
+          python3 phase2/scripts/build_panel.py
+          python3 -m unittest discover -s phase2/tests -v
+          git diff --exit-code -- phase2/data phase2/results
+      - name: Install R
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends r-base-core
+      - name: Validate committed panel in R
+        run: Rscript phase2/R/analyze_panel.R phase2
+      - name: Attempt live SEC candidate collection
+        if: github.event_name == 'push' || inputs.collect_sec
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'SaaS Growth Correlation Research https://github.com/TallData/saas-growth-correlation' }}
+        run: |
+          python3 phase2/scripts/collect_sec.py --out phase2-live
+          python3 phase2/scripts/build_panel.py --out phase2-live --sec phase2-live/sec_observations.csv
+          Rscript phase2/R/analyze_panel.R phase2-live
+          cat phase2-live/results/availability_by_metric.csv
+      - name: Save coverage and candidate extracts for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-panel-and-coverage
+          path: |
+            phase2/data/
+            phase2/results/
+            phase2-live/
+          if-no-files-found: error
