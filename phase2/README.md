@@ -31,26 +31,29 @@ stress-test the Phase 1 findings, not to assume that they generalize.
   partial-quarter histories may leave structural gaps. Do not drop them from
   the denominator or substitute values.
 
-## Starting coverage (committed December 20, 2026)
+## Current starter coverage (second reviewed batch, December 20, 2026)
 
 | Metric | Primary reviewed | Phase 1 carried forward | Available / 400 |
 |---|---:|---:|---:|
-| Consolidated GAAP revenue | 10 | 0 | 10 |
-| Consolidated GAAP gross profit | 10 | 0 | 10 |
-| Consolidated GAAP sales and marketing | 10 | 0 | 10 |
-| Companywide reported ARR | 0 | 0 | 0 |
+| Consolidated GAAP revenue | 18 | 0 | 18 |
+| Consolidated GAAP gross profit | 18 | 0 | 18 |
+| Consolidated GAAP sales and marketing | 18 | 0 | 18 |
+| Companywide reported ARR | 11 | 0 | 11 |
 | NRR, issuer-specific scope | 13 | 10 | 23 |
-| Larger-account count, issuer-specific scope | 12 | 15 | 27 |
-| Larger-account YoY count growth | 11 | 8 | 19 |
+| Larger-account count, issuer-specific scope | 20 | 14 | 34 |
+| Larger-account YoY count growth | 19 | 7 | 26 |
 | Reported new-logo CAC payback | 0 | 0 | 0 |
 
 Asana has all eight quarter slots populated for the six core financial and
 customer measures that it reports here (not ARR or CAC payback). Braze has
 two quarters of financials and additional company-specific KPIs. GitLab,
 Freshworks and Workiva have initial customer observations; Intapp has
-separate cloud-only metrics. There are 151 source-linked metric observations
-(70 newly reviewed, 81 inherited, including chart estimates), 34 rows with
-at least one core value, and 10 rows with the three same-end financial values.
+separate cloud-only metrics. SentinelOne now has all eight quarters of GAAP financials, companywide ARR,
+and large-account counts and growth, with its own ARR definition. UiPath,
+CrowdStrike and PagerDuty have one reported companywide ARR observation each.
+There are 200 source-linked metric observations (121 reviewed, 79 inherited,
+including chart estimates), 42 rows with at least one core value, and 18
+rows with the three same-end financial values.
 A nonempty row does not mean it is complete. All 400 slots are retained.
 
 The 24 Phase 1 chart payback and ARR estimates remain in separate columns;
@@ -132,7 +135,9 @@ not actual CAC payback. Expansion, churn, price, acquisitions, currency
 and revenue recognition can move it mechanically; NRR shares components
 with net ARR growth. Report those limitations, including denominator
 selection bias. The eight-quarter panel yields at most 200 current/prior
-year paired slots for this proxy, before missingness. No proxy calculated yet.
+year paired slots for this proxy, before missingness. The R script calculates eligible case-level proxy
+values only; SentinelOne is the initial longitudinal proxy example. It is
+not a peer-level result or actual CAC payback.
 
 **Analysis gates:** preregister final metric scopes and exclusions after source
 audit, before inspecting correlations. Descriptive coverage first; report
@@ -166,8 +171,11 @@ Rscript phase2/R/analyze_panel.R phase2-live
 ```
 
 The [Phase 2 workflow](https://github.com/TallData/saas-growth-correlation/actions/workflows/phase2.yml)
-rebuilds frozen starter data, tests collection logic, validates the grid in R
-and attempts SEC collection. Inspect its artifact for coverage and collection
+rebuilds frozen starter data, tests collection logic, validates the grid in R. The first live SEC attempt returned HTTP 403
+on the ticker map; it stopped immediately without retries and collected zero
+standardized facts. See [first validation run and collection artifact](https://github.com/TallData/saas-growth-correlation/actions/runs/50723466193).
+Subsequent collection is manual opt-in only, after confirming valid contact
+and permitted network access. Inspect the artifact for coverage and collection
 log; access failure is reported, not treated as missing issuer disclosure.
 Live candidates are not automatically committed or presented as verified data.
 Use the existing Phase 1 project and report unchanged.

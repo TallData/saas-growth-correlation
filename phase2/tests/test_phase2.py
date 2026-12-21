@@ -20,7 +20,9 @@ class TestPanel(unittest.TestCase):
             self.assertEqual(len(rows),400)
             self.assertEqual(len({r["ticker"] for r in rows}),50)
             self.assertEqual(sum(r["ticker"]=="ASAN" and r["financials_complete_same_end"]=="yes" for r in rows),8)
-            self.assertTrue(all(r["reported_arr_usd"]=="" and r["reported_new_logo_cac_payback_months"]=="" for r in rows))
+            self.assertTrue(all(r["reported_new_logo_cac_payback_months"]=="" for r in rows))
+            self.assertEqual(sum(r["ticker"]=="S" and r["reported_arr_usd"]!="" and r["financials_complete_same_end"]=="yes" for r in rows),8)
+            self.assertEqual(sum(r["reported_arr_usd"]!="" for r in rows),11)
             self.assertEqual(sum(r["phase1_chart_payback_months"]!="" for r in rows),24)
             self.assertEqual(read(Path(tmp)/"results/availability_by_metric.csv"),read(P/"results/availability_by_metric.csv"))
     def test_no_lookahead_or_ytd(self):

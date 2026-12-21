@@ -63,5 +63,31 @@ def seed():
     url="https://investors.intapp.com/investor-news/news-details/2026/Intapp-announces-fourth-quarter-and-fiscal-year-2026-financial-results/default.aspx"
     add("INTA","2026Q2","2026-06-30","cloud_arr_usd",495700000,"USD","cloud ARR only",url,"Reported USD millions; not companywide ARR")
     add("INTA","2026Q2","2026-06-30","cloud_nrr_pct",123,"percent","cloud NRR only",url)
+    # Second reviewed batch: SentinelOne, all eight fiscal quarter disclosures.
+    # Source-reported rounding is preserved; July 2025 has a more precise 10-Q.
+    sentinel=[
+        ("2024Q4","2025-01-31",920100000,1411,25,225521,168511,128065,"2025/SentinelOne-Announces-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results"),
+        ("2025Q1","2025-04-30",948100000,1459,22,229029,172497,133881,"2025/SentinelOne-Announces-First-Quarter-Fiscal-Year-2026-Financial-Results"),
+        ("2025Q2","2025-07-31",1001360000,1513,23,242183,181709,127879,"2025/SentinelOne-Announces-Second-Quarter-Fiscal-Year-2026-Financial-Results"),
+        ("2025Q3","2025-10-31",1055300000,1572,20,258913,191062,126562,"2025/SentinelOne-Announces-Third-Quarter-Fiscal-Year-2026-Financial-Results"),
+        ("2025Q4","2026-01-31",1119100000,1667,18,271153,196833,136829,"2026/SentinelOne-Announces-Fourth-Quarter-and-Fiscal-Year-2026-Financial-Results"),
+        ("2026Q1","2026-04-30",1163000000,1702,17,276657,198692,132111,"2026/SentinelOne-Announces-First-Quarter-Fiscal-Year-2027-Financial-Results"),
+        ("2026Q2","2026-07-31",1218000000,1715,13,291981,210418,123545,"2026/SentinelOne-Announces-Second-Quarter-Fiscal-Year-2027-Financial-Results"),
+        ("2026Q3","2026-10-31",1276100000,1754,12,314676,228606,119409,"")]
+    # Supersede the inherited count and growth with the reviewed disclosure,
+    # without changing the original Phase 1 file.
+    out=[r for r in out if not(r["ticker"]=="S" and r["quarter"]=="2026Q3" and r["metric"] in ("large_account_count","large_account_growth_yoy_pct"))]
+    for q,d,arr,count,growth,rev,gp,sm,path in sentinel:
+        url=("https://investors.sentinelone.com/press-releases/news-details/"+path+"/default.aspx") if path else "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/sentineloneq327exhibit991.htm"
+        arr_url="https://www.sec.gov/Archives/edgar/data/1583708/000158370825000148/s-20250731.htm" if q=="2025Q2" else url
+        add("S",q,d,"reported_arr_usd",arr,"USD","companywide annualized subscription, consumption and usage agreements",arr_url,"Reported ARR; release precision retained; July 2025 exact 10-Q thousands")
+        add("S",q,d,"large_account_count",count,"accounts","ARR >=100k USD; channel aggregators count as one customer",url)
+        add("S",q,d,"large_account_growth_yoy_pct",growth,"percent","ARR >=100k USD; channel aggregators count as one customer",url,"Reported rounded year-over-year growth")
+        financial("S",q,d,rev,gp,sm,url)
+    for t,arr,url in [
+        ("PATH",1998000000,"https://ir.uipath.com/news/detail/485/uipath-reports-third-quarter-fiscal-2027-financial-results"),
+        ("CRWD",6260000000,"https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial/"),
+        ("PD",504000000,"https://www.pagerduty.com/newsroom/pagerduty-announces-third-quarter-fiscal-2027-financial-results/")]:
+        add(t,"2026Q3","2026-10-31","reported_arr_usd",arr,"USD","reported companywide ARR",url,"Issuer-reported ARR; release rounding retained")
     write(P/"data/seed_observations.csv",FIELDS,sorted(out,key=lambda r:(r["ticker"],r["quarter"],r["metric"])))
 if __name__=="__main__": seed()

@@ -11,7 +11,7 @@ on:
       collect_sec:
         description: 'Attempt SEC public companyfacts collection'
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -33,12 +33,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends r-base-core
       - name: Validate committed panel in R
-        run: Rscript phase2/R/analyze_panel.R phase2
-      - name: Attempt live SEC candidate collection
-        if: github.event_name == 'push' || inputs.collect_sec
-        env:
-          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT || 'SaaS Growth Correlation Research https://github.com/TallData/saas-growth-correlation' }}
         run: |
+          Rscript phase2/R/analyze_panel.R phase2
+          python3 phase2/tests/check_proxy.py
+      - name: Attempt live SEC candidate collection
+        if: github.event_name == 'workflow_dispatch' && inputs.collect_sec
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then echo 'Set SEC_USER_AGENT with a real research contact before attempting live collection.'; exit 1; fi
           python3 phase2/scripts/collect_sec.py --out phase2-live
           python3 phase2/scripts/build_panel.py --out phase2-live --sec phase2-live/sec_observations.csv
           Rscript phase2/R/analyze_panel.R phase2-live

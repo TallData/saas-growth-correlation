@@ -16,7 +16,7 @@ RBRK,Rubrik,phase1,security,subscription
 WDAY,Workday,phase1,HR and finance,subscription
 PCOR,Procore,phase1,vertical SaaS,subscription
 MNDY,monday.com,phase1,workflow,subscription
-S,SentinelOne,phase1,security,subscription
+S,SentinelOne,phase1,security,mixed
 HUBS,HubSpot,phase1,CRM and marketing,subscription
 CRM,Salesforce,phase1,CRM and marketing,subscription
 PATH,UiPath,phase1,automation,subscription

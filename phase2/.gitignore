@@ -1,3 +1,4 @@
 __pycache__/
 results/session_info.txt
 results/analysis_readiness.csv
+results/proxy_candidates.csv
