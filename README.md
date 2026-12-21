@@ -1,5 +1,7 @@
 # SaaS Growth Efficiency | RStudio research project
 
+[![R reproduction](https://github.com/TallData/saas-growth-correlation/actions/workflows/reproduce.yml/badge.svg)](https://github.com/TallData/saas-growth-correlation/actions/workflows/reproduce.yml)
+
 **Kenneth Groom** | Customer Success, Analytics & Enterprise Growth  
 Exploratory analysis of public SaaS companies, calendar Q3 2026
 
@@ -70,6 +72,6 @@ A useful next study would use consistent definitions over eight quarters, compar
 
 ## Reproduction status
 
-The raw data, group medians, six rank correlations, coverage and growth-rate checks were independently verified in Python; the verification source is included in `tests/independent_check.py`. The execution environment used to package this project did not include R or RStudio, so the supplied R scripts and optional report have not been executed here. When run in RStudio, the R tests check the independently verified benchmarks before generating figures and exports. The original article figures in `sources/visuals/` are preserved reference assets, not newly rendered R output. The original third-party Sales Science chart is credited in the source notes rather than republished.
+The raw data, group medians, six rank correlations, coverage and growth-rate checks were independently verified in Python; the verification source is included in `tests/independent_check.py`. The complete R pipeline and regression tests passed in a live GitHub Actions run on December 20, 2026 (ET). The run also verified the exact six correlation benchmarks, eight CSV exports, four PNG charts and session information, and successfully rendered `analysis.Rmd` into HTML. [Review the validation run and downloadable results](https://github.com/TallData/saas-growth-correlation/actions/runs/50721429387). The workflow automatically reruns on pushes and pull requests and can be triggered manually. The original article figures in `sources/visuals/` are preserved reference assets, not newly rendered R output. The original third-party Sales Science chart is credited in the source notes rather than republished.
 
 The original source links are retained as recorded; the underlying filings have not been re-opened as part of this reproducibility exercise. No private employer or customer data is included in the dataset.
